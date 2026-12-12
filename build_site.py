@@ -237,11 +237,11 @@ def render_project_page(num, title, lead, objective_html, process_html, pdf_file
             <div class="pdf-toolbar">
               <span>Tài liệu: <strong>{pdf_file}</strong></span>
               <div style="display:flex; gap:10px;">
-                <a class="btn btn-ghost" href="pdfs/{pdf_file}" target="_blank" rel="noopener">Mở tab mới</a>
-                <a class="btn btn-primary" href="pdfs/{pdf_file}" download>Tải PDF</a>
+                <a class="btn btn-ghost" href="pdfs/{pdf_file}?v=2" target="_blank" rel="noopener">Mở tab mới</a>
+                <a class="btn btn-primary" href="pdfs/{pdf_file}?v=2" download>Tải PDF</a>
               </div>
             </div>
-            <iframe class="pdf-frame" src="pdfs/{pdf_file}" title="Báo cáo {title}"></iframe>
+            <iframe class="pdf-frame" src="pdfs/{pdf_file}?v=2" title="Báo cáo {title}"></iframe>
           </div>
         </div>
 
