@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dự án 01: Thao tác cơ bản với tệp tin và thư mục — Digital Portfolio | Lê Bạch Tuyết</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2316161A'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-name">Lê Bạch Tuyết</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-label="Mở menu điều hướng">Menu</button>
+      <nav aria-label="Điều hướng chính">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="index.html">Trang chủ</a></li>
+          <li class="nav-dropdown">
+            <a class="nav-link is-active nav-dropdown-toggle" href="du-an.html">
+              Dự án <span class="dropdown-caret" aria-hidden="true">▾</span>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a href="du-an-01.html" class="is-active">Dự án 01: Thao tác cơ bản với tệp tin và thư mục</a></li>
+<li><a href="du-an-02.html" class="">Dự án 02: Tìm kiếm và đánh giá thông tin học thuật</a></li>
+<li><a href="du-an-03.html" class="">Dự án 03: Viết Prompt hiệu quả cho các tác vụ học tập</a></li>
+<li><a href="du-an-04.html" class="">Dự án 04: Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm</a></li>
+<li><a href="du-an-05.html" class="">Dự án 05: Sử dụng AI tạo sinh hỗ trợ sáng tạo nội dung</a></li>
+<li><a href="du-an-06.html" class="">Dự án 06: Sử dụng AI có trách nhiệm trong học tập và nghiên cứu</a></li>
+            </ul>
+          </li>
+          <li><a class="nav-link" href="tong-ket.html">Tổng kết</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Trang chủ</a> / <a href="du-an.html">Dự án</a> / Dự án 01</div>
+        <h1>Dự án 01: Thao tác cơ bản với tệp tin và thư mục</h1>
+        <p class="page-lead">Nhiệm vụ 1 (Bài 1 — Mục 1.4): Chuẩn hóa cấu trúc thư mục, quy tắc đặt tên tệp và thực hành quản trị tệp an toàn trên File Explorer.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="detail-block prose">
+          <h2>1. Mục tiêu nhiệm vụ</h2>
+          <p>Xây dựng thói quen tổ chức dữ liệu học tập khoa học trên máy tính cá nhân: tách biệt ổ đĩa dữ liệu khỏi ổ hệ thống, thiết lập cây thư mục phân cấp rõ ràng, đặt tên tệp không dấu nhất quán và làm chủ các thao tác tạo, đổi tên, sao chép, di chuyển, xóa và khôi phục tệp.</p>
+        </div>
+
+        <div class="detail-block">
+          <h2>2. Quy trình thực hiện &amp; Minh chứng</h2>
+          
+    <div class="callout-panel">
+      <strong>Quy tắc đặt tên chuẩn hóa:</strong> Không dùng dấu tiếng Việt hay khoảng trắng; sử dụng <code>CamelCase</code> hoặc gạch dưới <code>_</code> theo mẫu <code>[MaMon]_[LoaiTaiLieu]_[TenNoiDung]_[Ngay].[ext]</code> và phân tách phiên bản bằng <code>_v1</code>, <code>_v2</code>, <code>_Final</code>.
+    </div>
+    <pre class="code-tree">Local Disk (D:)
+└── ThucHanh_LeBachTuyet/
+    ├── GhiChuQuanTrong.txt        (tạo GhiChu.txt → đổi tên thành GhiChuQuanTrong.txt)
+    └── TaiLieu/                   (thư mục con lưu trữ tài liệu chính)
+        ├── GhiChuQuanTrong.txt    (bản sao từ Ctrl+C / Ctrl+V → Delete → Restore)
+        └── DiChuyen.txt           (di chuyển bằng Ctrl+X / Ctrl+V → xóa vĩnh viễn Shift+Delete)</pre>
+    <div class="evidence-grid">
+      <figure class="evidence-figure">
+        <img src="assets/bai1/p3_img2.jpeg" alt="Tạo thư mục và tệp GhiChu.txt" />
+        <figcaption>Hình 1.1: Tạo thư mục thực hành và tệp tin GhiChu.txt trong File Explorer</figcaption>
+      </figure>
+      <figure class="evidence-figure">
+        <img src="assets/bai1/p7_img3.png" alt="Sao chép tệp vào thư mục TaiLieu" />
+        <figcaption>Hình 1.2: Tạo thư mục con TaiLieu và sao chép tệp GhiChuQuanTrong.txt</figcaption>
+      </figure>
+      <figure class="evidence-figure">
+        <img src="assets/bai1/p8_img2.png" alt="Di chuyển tệp DiChuyen.txt" />
+        <figcaption>Hình 1.3: Thao tác di chuyển (Cut &amp; Paste) tệp DiChuyen.txt</figcaption>
+      </figure>
+      <figure class="evidence-figure">
+        <img src="assets/bai1/p10_img1.jpeg" alt="Khôi phục tệp từ Recycle Bin" />
+        <figcaption>Hình 1.4: Kiểm tra và khôi phục tệp từ Recycle Bin (Restore)</figcaption>
+      </figure>
+    </div>
+    
+        </div>
+
+        <div class="detail-block">
+          <h2>3. Tài liệu đối chiếu (Báo cáo PDF chuẩn Mức 4)</h2>
+          <div class="pdf-box">
+            <div class="pdf-toolbar">
+              <span>Tài liệu: <strong>bai_01.pdf</strong></span>
+              <div style="display:flex; gap:10px;">
+                <a class="btn btn-ghost" href="pdfs/bai_01.pdf" target="_blank" rel="noopener">Mở tab mới</a>
+                <a class="btn btn-primary" href="pdfs/bai_01.pdf" download>Tải PDF</a>
+              </div>
+            </div>
+            <iframe class="pdf-frame" src="pdfs/bai_01.pdf" title="Báo cáo Thao tác cơ bản với tệp tin và thư mục"></iframe>
+          </div>
+        </div>
+
+        <div class="detail-block prose">
+          <h2>4. Bài học rút ra</h2>
+          <p>Tổ chức dữ liệu chuẩn ngay từ đầu giúp tiết kiệm thời gian tìm kiếm tài liệu ôn thi, tránh lỗi mã hóa tên file khi tải lên LMS/Google Drive, và hạn chế rủi ro mất dữ liệu nhờ phân biệt rõ giữa xóa tạm (<code>Delete</code>) và xóa vĩnh viễn (<code>Shift + Delete</code>).</p>
+        </div>
+
+        <nav class="page-nav" aria-label="Điều hướng giữa các dự án">
+          <a class="btn btn-ghost" href="du-an.html">Quay lại Dự án</a>
+          <a class="btn btn-primary" href="du-an-02.html">Tiếp theo: Dự án 02</a>
+        </nav>
+      </div>
+    </section>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-contact">
+          <p><strong>Liên hệ:</strong> Lê Bạch Tuyết — Digital Portfolio (VNU1001)</p>
+          <p>Email: <a href="mailto:25030599@sv.ussh.edu.vn">25030599@sv.ussh.edu.vn</a></p>
+        </div>
+        <div class="footer-links">
+          <p><a href="index.html">Trang chủ</a> · <a href="du-an.html">Tất cả dự án</a> · <a href="tong-ket.html">Tổng kết học phần</a></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

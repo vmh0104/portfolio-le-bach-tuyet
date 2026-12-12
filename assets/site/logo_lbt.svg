@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Logo LBT">
+  <rect width="128" height="128" fill="#16161A" />
+  <rect x="7" y="7" width="114" height="114" fill="none" stroke="#D4A36A" stroke-width="2" />
+  <rect x="13" y="13" width="102" height="102" fill="none" stroke="#D4A36A" stroke-opacity="0.4" stroke-width="1" />
+  <!-- Corner lacquer notches -->
+  <path d="M7 21 H21 V7 M107 7 V21 H121 M7 107 H21 V121 M107 121 V107 H121" fill="none" stroke="#D4A36A" stroke-width="1.5" />
+  <!-- Monogram LBT -->
+  <text x="64" y="74" text-anchor="middle" fill="#F2EDE4" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" letter-spacing="2">LBT</text>
+  <!-- Vermilion seal stamp accent -->
+  <rect x="52" y="88" width="24" height="6" fill="#A83B2E" />
+</svg>

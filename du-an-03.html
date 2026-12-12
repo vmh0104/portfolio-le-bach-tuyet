@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dự án 03: Viết Prompt hiệu quả cho các tác vụ học tập — Digital Portfolio | Lê Bạch Tuyết</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2316161A'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-name">Lê Bạch Tuyết</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-label="Mở menu điều hướng">Menu</button>
+      <nav aria-label="Điều hướng chính">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="index.html">Trang chủ</a></li>
+          <li class="nav-dropdown">
+            <a class="nav-link is-active nav-dropdown-toggle" href="du-an.html">
+              Dự án <span class="dropdown-caret" aria-hidden="true">▾</span>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a href="du-an-01.html" class="">Dự án 01: Thao tác cơ bản với tệp tin và thư mục</a></li>
+<li><a href="du-an-02.html" class="">Dự án 02: Tìm kiếm và đánh giá thông tin học thuật</a></li>
+<li><a href="du-an-03.html" class="is-active">Dự án 03: Viết Prompt hiệu quả cho các tác vụ học tập</a></li>
+<li><a href="du-an-04.html" class="">Dự án 04: Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm</a></li>
+<li><a href="du-an-05.html" class="">Dự án 05: Sử dụng AI tạo sinh hỗ trợ sáng tạo nội dung</a></li>
+<li><a href="du-an-06.html" class="">Dự án 06: Sử dụng AI có trách nhiệm trong học tập và nghiên cứu</a></li>
+            </ul>
+          </li>
+          <li><a class="nav-link" href="tong-ket.html">Tổng kết</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Trang chủ</a> / <a href="du-an.html">Dự án</a> / Dự án 03</div>
+        <h1>Dự án 03: Viết Prompt hiệu quả cho các tác vụ học tập</h1>
+        <p class="page-lead">Nhiệm vụ 3 (Bài 3 — Mục 3.4): Khảo sát sự thay đổi chất lượng câu trả lời của ChatGPT qua 3 cấp độ Prompt theo khung R-C-T-F.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="detail-block prose">
+          <h2>1. Mục tiêu nhiệm vụ</h2>
+          <p>Thiết kế, thử nghiệm và so sánh hiệu quả của 3 cấp độ câu lệnh (Cơ bản → Cải tiến → Nâng cao) trên 3 tác vụ học tập phổ biến: tóm tắt bài báo khoa học, giải thích khái niệm Mạng thần kinh nhân tạo (ANN), và tạo bộ câu hỏi ôn tập theo thang tư duy Bloom.</p>
+        </div>
+
+        <div class="detail-block">
+          <h2>2. Quy trình thực hiện &amp; Minh chứng</h2>
+          
+    <div class="callout-panel">
+      <strong>Khung kỹ thuật R-C-T-F áp dụng:</strong> <strong>Role</strong> (đóng vai giảng viên/nhà nghiên cứu) + <strong>Context</strong> (đối tượng sinh viên không chuyên) + <strong>Task</strong> (chia bước theo cấu trúc) + <strong>Format</strong> (giới hạn số từ, phân tầng Bloom, kèm đáp án).
+    </div>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Tác vụ</th><th>Prompt Cơ bản</th><th>Prompt Nâng cao (R-C-T-F)</th><th>Cải thiện đầu ra</th></tr></thead>
+        <tbody>
+          <tr><td>Tóm tắt tài liệu</td><td>“Hãy tóm tắt bài báo khoa học về AI sau đây.”</td><td>Đóng vai nhà nghiên cứu, tóm tắt theo 3 phần (Mục tiêu – Phương pháp – Kết quả), &lt;200 từ.</td><td>Mạch lạc, giữ nguyên trọng tâm nghiên cứu thay vì viết dàn trải.</td></tr>
+          <tr><td>Giải thích ANN</td><td>“Hãy giải thích khái niệm mạng thần kinh nhân tạo ANN.”</td><td>Đóng vai giảng viên, giải thích cho sinh viên không chuyên: Định nghĩa – Ví dụ – Hiểu lầm thường gặp.</td><td>Dễ hiểu, có liên hệ thực tế và chủ động chỉ ra lỗi sai phổ biến.</td></tr>
+          <tr><td>Câu hỏi ôn tập</td><td>“Hãy tạo câu hỏi ôn tập về chủ đề Marketing.”</td><td>Đóng vai giáo viên đại học, tạo 5 trắc nghiệm (có đáp án) + 5 tự luận theo mức Nhận biết – Thông hiểu – Vận dụng.</td><td>Phân hóa rõ độ khó, dùng được ngay để tự kiểm tra kiến thức.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="evidence-grid">
+      <figure class="evidence-figure">
+        <img src="assets/bai3/p4_img1.png" alt="Thử nghiệm Prompt trên ChatGPT 1" />
+        <figcaption>Hình 3.1: Minh chứng đối chiếu kết quả Prompt Cơ bản và Nâng cao trên ChatGPT</figcaption>
+      </figure>
+      <figure class="evidence-figure">
+        <img src="assets/bai3/p5_img1.png" alt="Thử nghiệm Prompt trên ChatGPT 2" />
+        <figcaption>Hình 3.2: Minh chứng đầu ra có cấu trúc của Prompt Nâng cao</figcaption>
+      </figure>
+    </div>
+    
+        </div>
+
+        <div class="detail-block">
+          <h2>3. Tài liệu đối chiếu (Báo cáo PDF chuẩn Mức 4)</h2>
+          <div class="pdf-box">
+            <div class="pdf-toolbar">
+              <span>Tài liệu: <strong>bai_03.pdf</strong></span>
+              <div style="display:flex; gap:10px;">
+                <a class="btn btn-ghost" href="pdfs/bai_03.pdf" target="_blank" rel="noopener">Mở tab mới</a>
+                <a class="btn btn-primary" href="pdfs/bai_03.pdf" download>Tải PDF</a>
+              </div>
+            </div>
+            <iframe class="pdf-frame" src="pdfs/bai_03.pdf" title="Báo cáo Viết Prompt hiệu quả cho các tác vụ học tập"></iframe>
+          </div>
+        </div>
+
+        <div class="detail-block prose">
+          <h2>4. Bài học rút ra</h2>
+          <p>Khi xác định rõ vai trò và bối cảnh, mô hình ngôn ngữ thu hẹp không gian xác suất về đúng văn phong hàn lâm hoặc sư phạm mong muốn, giảm hẳn tình trạng trả lời chung chung và giúp sinh viên kiểm soát được độ sâu kiến thức.</p>
+        </div>
+
+        <nav class="page-nav" aria-label="Điều hướng giữa các dự án">
+          <a class="btn btn-ghost" href="du-an-02.html">Trước: Dự án 02</a>
+          <a class="btn btn-primary" href="du-an-04.html">Tiếp theo: Dự án 04</a>
+        </nav>
+      </div>
+    </section>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-contact">
+          <p><strong>Liên hệ:</strong> Lê Bạch Tuyết — Digital Portfolio (VNU1001)</p>
+          <p>Email: <a href="mailto:25030599@sv.ussh.edu.vn">25030599@sv.ussh.edu.vn</a></p>
+        </div>
+        <div class="footer-links">
+          <p><a href="index.html">Trang chủ</a> · <a href="du-an.html">Tất cả dự án</a> · <a href="tong-ket.html">Tổng kết học phần</a></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
