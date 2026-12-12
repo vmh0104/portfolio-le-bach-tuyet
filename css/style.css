@@ -262,7 +262,8 @@ a:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-content {
+  .hero-content,
+  .page-banner .container {
     animation: none;
   }
 }
@@ -349,9 +350,37 @@ a:hover {
    Page Header (Subpages)
    -------------------------------------------------------------------------- */
 .page-banner {
-  padding: 56px 0 40px;
+  position: relative;
+  overflow: hidden;
+  padding: 64px 0 48px;
   border-bottom: 1px solid var(--border-hairline);
-  background: linear-gradient(180deg, rgba(31, 31, 38, 0.7) 0%, var(--bg-lacquer) 100%);
+  background: var(--bg-lacquer);
+}
+
+.page-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../assets/site/hero_banner.jpg") center / cover no-repeat;
+  opacity: 0.44;
+}
+
+.page-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(22, 22, 26, 0.94) 0%,
+    rgba(22, 22, 26, 0.78) 58%,
+    rgba(22, 22, 26, 0.48) 100%
+  );
+}
+
+.page-banner .container {
+  position: relative;
+  z-index: 2;
+  animation: heroReveal 0.65s ease-out both;
 }
 
 .breadcrumb {
