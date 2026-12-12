@@ -191,7 +191,7 @@ du_an_body = f"""
   <div class="container">
     <div class="breadcrumb"><a href="index.html">Trang chủ</a> / Dự án</div>
     <h1>Dự án Thực hành — 06 Kỹ năng Số Cốt lõi</h1>
-    <p class="page-lead">Tổng hợp 06 nhiệm vụ trọng tâm xuyên suốt học phần VNU1001, được rà soát, nâng cấp và đính kèm đầy đủ minh chứng theo chuẩn Mức 4.</p>
+    <p class="page-lead">Tổng hợp 06 nhiệm vụ trọng tâm xuyên suốt học phần VNU1001, kèm đầy đủ minh chứng và tài liệu thực hành.</p>
   </div>
 </section>
 
@@ -232,7 +232,7 @@ def render_project_page(num, title, lead, objective_html, process_html, pdf_file
         </div>
 
         <div class="detail-block">
-          <h2>3. Tài liệu đối chiếu (Báo cáo PDF chuẩn Mức 4)</h2>
+          <h2>3. Tài liệu đối chiếu</h2>
           <div class="pdf-box">
             <div class="pdf-toolbar">
               <span>Tài liệu: <strong>{pdf_file}</strong></span>
