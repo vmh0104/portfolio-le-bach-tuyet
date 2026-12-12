@@ -297,7 +297,7 @@ render_project_page(
       </figure>
     </div>
     """,
-    "bai_01.pdf",
+    "bao_cao_bai_01.pdf",
     "<p>Tổ chức dữ liệu chuẩn ngay từ đầu giúp tiết kiệm thời gian tìm kiếm tài liệu ôn thi, tránh lỗi mã hóa tên file khi tải lên LMS/Google Drive, và hạn chế rủi ro mất dữ liệu nhờ phân biệt rõ giữa xóa tạm (<code>Delete</code>) và xóa vĩnh viễn (<code>Shift + Delete</code>).</p>",
     "du-an.html", "Quay lại Dự án",
     "du-an-02.html", "Tiếp theo: Dự án 02"
