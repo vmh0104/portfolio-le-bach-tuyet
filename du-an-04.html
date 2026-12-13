@@ -4,16 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dự án 04: Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm — Digital Portfolio | Lê Bạch Tuyết</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2316161A'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="assets/site/logo_lbt.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/site/logo_lbt.svg" alt="" width="34" height="34" />
         <span class="brand-name">Lê Bạch Tuyết</span>
       </a>
       <button type="button" class="nav-toggle" aria-expanded="false" aria-label="Mở menu điều hướng">Menu</button>
@@ -50,15 +52,27 @@
     </section>
 
     <section class="section">
-      <div class="container">
-        <div class="detail-block prose">
-          <h2>1. Mục tiêu nhiệm vụ</h2>
-          <p>Thiết lập hệ sinh thái 4 công cụ cộng tác trực tuyến đồng bộ tài khoản cá nhân để điều phối tiến độ, soạn thảo kịch bản theo thời gian thực, phân quyền lưu trữ và xử lý các xung đột phát sinh trong quá trình làm việc nhóm từ xa.</p>
-        </div>
+      <div class="container detail-layout">
+        <aside class="detail-toc" aria-label="Mục lục dự án">
+          <div class="toc-title">Mục lục</div>
+          <nav class="toc-nav">
+            <a href="#muc-tieu" class="is-current">1. Mục tiêu nhiệm vụ</a>
+            <a href="#quy-trinh">2. Quy trình &amp; Minh chứng</a>
+            <a href="#tai-lieu">3. Tài liệu đối chiếu</a>
+            <a href="#bai-hoc">4. Bài học rút ra</a>
+          </nav>
+          <a class="toc-download" href="pdfs/bai_04.pdf?v=2" download>Tải báo cáo PDF</a>
+        </aside>
 
-        <div class="detail-block">
-          <h2>2. Quy trình thực hiện &amp; Minh chứng</h2>
-          
+        <div class="detail-main">
+          <div id="muc-tieu" class="detail-block prose">
+            <h2>1. Mục tiêu nhiệm vụ</h2>
+            <p>Thiết lập hệ sinh thái 4 công cụ cộng tác trực tuyến đồng bộ tài khoản cá nhân để điều phối tiến độ, soạn thảo kịch bản theo thời gian thực, phân quyền lưu trữ và xử lý các xung đột phát sinh trong quá trình làm việc nhóm từ xa.</p>
+          </div>
+
+          <div id="quy-trinh" class="detail-block">
+            <h2>2. Quy trình thực hiện &amp; Minh chứng</h2>
+            
     <div class="data-table-wrap">
       <table class="data-table">
         <thead><tr><th>Công cụ</th><th>Tính năng nâng cao đã dùng</th><th>Giải pháp xử lý thách thức thực tế</th></tr></thead>
@@ -89,31 +103,32 @@
       </figure>
     </div>
     
-        </div>
-
-        <div class="detail-block">
-          <h2>3. Tài liệu đối chiếu</h2>
-          <div class="pdf-box">
-            <div class="pdf-toolbar">
-              <span>Tài liệu: <strong>bai_04.pdf</strong></span>
-              <div style="display:flex; gap:10px;">
-                <a class="btn btn-ghost" href="pdfs/bai_04.pdf?v=2" target="_blank" rel="noopener">Mở tab mới</a>
-                <a class="btn btn-primary" href="pdfs/bai_04.pdf?v=2" download>Tải PDF</a>
-              </div>
-            </div>
-            <iframe class="pdf-frame" src="pdfs/bai_04.pdf?v=2" title="Báo cáo Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm"></iframe>
           </div>
-        </div>
 
-        <div class="detail-block prose">
-          <h2>4. Bài học rút ra</h2>
-          <p>Công cụ chỉ phát huy hiệu quả khi đi kèm kỷ luật quy trình: quy tắc Vùng làm việc + <code>Suggesting mode</code> loại bỏ xung đột soạn thảo, còn tích hợp Trello Power-Up giúp duy trì thói quen cập nhật tiến độ 5 phút đầu và cuối mỗi ngày.</p>
-        </div>
+          <div id="tai-lieu" class="detail-block">
+            <h2>3. Tài liệu đối chiếu</h2>
+            <div class="pdf-box">
+              <div class="pdf-toolbar">
+                <span>Tài liệu: <strong>bai_04.pdf</strong></span>
+                <div style="display:flex; gap:10px;">
+                  <a class="btn btn-ghost" href="pdfs/bai_04.pdf?v=2" target="_blank" rel="noopener">Mở tab mới</a>
+                  <a class="btn btn-primary" href="pdfs/bai_04.pdf?v=2" download>Tải PDF</a>
+                </div>
+              </div>
+              <iframe class="pdf-frame" src="pdfs/bai_04.pdf?v=2" title="Báo cáo Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm"></iframe>
+            </div>
+          </div>
 
-        <nav class="page-nav" aria-label="Điều hướng giữa các dự án">
-          <a class="btn btn-ghost" href="du-an-03.html">Trước: Dự án 03</a>
-          <a class="btn btn-primary" href="du-an-05.html">Tiếp theo: Dự án 05</a>
-        </nav>
+          <div id="bai-hoc" class="detail-block prose">
+            <h2>4. Bài học rút ra</h2>
+            <p>Công cụ chỉ phát huy hiệu quả khi đi kèm kỷ luật quy trình: quy tắc Vùng làm việc + <code>Suggesting mode</code> loại bỏ xung đột soạn thảo, còn tích hợp Trello Power-Up giúp duy trì thói quen cập nhật tiến độ 5 phút đầu và cuối mỗi ngày.</p>
+          </div>
+
+          <nav class="page-nav" aria-label="Điều hướng giữa các dự án">
+            <a class="btn btn-ghost" href="du-an-03.html">Trước: Dự án 03</a>
+            <a class="btn btn-primary" href="du-an-05.html">Tiếp theo: Dự án 05</a>
+          </nav>
+        </div>
       </div>
     </section>
     
@@ -127,7 +142,11 @@
           <p>Email: <a href="mailto:25030599@sv.ussh.edu.vn">25030599@sv.ussh.edu.vn</a></p>
         </div>
         <div class="footer-links">
-          <p><a href="index.html">Trang chủ</a> · <a href="du-an.html">Tất cả dự án</a> · <a href="tong-ket.html">Tổng kết học phần</a></p>
+          <ul class="footer-nav">
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="du-an.html">Tất cả dự án</a></li>
+            <li><a href="tong-ket.html">Tổng kết học phần</a></li>
+          </ul>
         </div>
       </div>
     </div>

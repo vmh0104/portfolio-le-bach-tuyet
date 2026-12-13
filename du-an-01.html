@@ -4,16 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dự án 01: Thao tác cơ bản với tệp tin và thư mục — Digital Portfolio | Lê Bạch Tuyết</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2316161A'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="assets/site/logo_lbt.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/site/logo_lbt.svg" alt="" width="34" height="34" />
         <span class="brand-name">Lê Bạch Tuyết</span>
       </a>
       <button type="button" class="nav-toggle" aria-expanded="false" aria-label="Mở menu điều hướng">Menu</button>
@@ -50,15 +52,27 @@
     </section>
 
     <section class="section">
-      <div class="container">
-        <div class="detail-block prose">
-          <h2>1. Mục tiêu nhiệm vụ</h2>
-          <p>Xây dựng thói quen tổ chức dữ liệu học tập khoa học trên máy tính cá nhân: tách biệt ổ đĩa dữ liệu khỏi ổ hệ thống, thiết lập cây thư mục phân cấp rõ ràng, đặt tên tệp không dấu nhất quán và làm chủ các thao tác tạo, đổi tên, sao chép, di chuyển, xóa và khôi phục tệp.</p>
-        </div>
+      <div class="container detail-layout">
+        <aside class="detail-toc" aria-label="Mục lục dự án">
+          <div class="toc-title">Mục lục</div>
+          <nav class="toc-nav">
+            <a href="#muc-tieu" class="is-current">1. Mục tiêu nhiệm vụ</a>
+            <a href="#quy-trinh">2. Quy trình &amp; Minh chứng</a>
+            <a href="#tai-lieu">3. Tài liệu đối chiếu</a>
+            <a href="#bai-hoc">4. Bài học rút ra</a>
+          </nav>
+          <a class="toc-download" href="pdfs/bao_cao_bai_01.pdf?v=2" download>Tải báo cáo PDF</a>
+        </aside>
 
-        <div class="detail-block">
-          <h2>2. Quy trình thực hiện &amp; Minh chứng</h2>
-          
+        <div class="detail-main">
+          <div id="muc-tieu" class="detail-block prose">
+            <h2>1. Mục tiêu nhiệm vụ</h2>
+            <p>Xây dựng thói quen tổ chức dữ liệu học tập khoa học trên máy tính cá nhân: tách biệt ổ đĩa dữ liệu khỏi ổ hệ thống, thiết lập cây thư mục phân cấp rõ ràng, đặt tên tệp không dấu nhất quán và làm chủ các thao tác tạo, đổi tên, sao chép, di chuyển, xóa và khôi phục tệp.</p>
+          </div>
+
+          <div id="quy-trinh" class="detail-block">
+            <h2>2. Quy trình thực hiện &amp; Minh chứng</h2>
+            
     <div class="callout-panel">
       <strong>Quy tắc đặt tên chuẩn hóa:</strong> Không dùng dấu tiếng Việt hay khoảng trắng; sử dụng <code>CamelCase</code> hoặc gạch dưới <code>_</code> theo mẫu <code>[MaMon]_[LoaiTaiLieu]_[TenNoiDung]_[Ngay].[ext]</code> và phân tách phiên bản bằng <code>_v1</code>, <code>_v2</code>, <code>_Final</code>.
     </div>
@@ -87,31 +101,32 @@
       </figure>
     </div>
     
-        </div>
-
-        <div class="detail-block">
-          <h2>3. Tài liệu đối chiếu</h2>
-          <div class="pdf-box">
-            <div class="pdf-toolbar">
-              <span>Tài liệu: <strong>bao_cao_bai_01.pdf</strong></span>
-              <div style="display:flex; gap:10px;">
-                <a class="btn btn-ghost" href="pdfs/bao_cao_bai_01.pdf?v=2" target="_blank" rel="noopener">Mở tab mới</a>
-                <a class="btn btn-primary" href="pdfs/bao_cao_bai_01.pdf?v=2" download>Tải PDF</a>
-              </div>
-            </div>
-            <iframe class="pdf-frame" src="pdfs/bao_cao_bai_01.pdf?v=2" title="Báo cáo Thao tác cơ bản với tệp tin và thư mục"></iframe>
           </div>
-        </div>
 
-        <div class="detail-block prose">
-          <h2>4. Bài học rút ra</h2>
-          <p>Tổ chức dữ liệu chuẩn ngay từ đầu giúp tiết kiệm thời gian tìm kiếm tài liệu ôn thi, tránh lỗi mã hóa tên file khi tải lên LMS/Google Drive, và hạn chế rủi ro mất dữ liệu nhờ phân biệt rõ giữa xóa tạm (<code>Delete</code>) và xóa vĩnh viễn (<code>Shift + Delete</code>).</p>
-        </div>
+          <div id="tai-lieu" class="detail-block">
+            <h2>3. Tài liệu đối chiếu</h2>
+            <div class="pdf-box">
+              <div class="pdf-toolbar">
+                <span>Tài liệu: <strong>bao_cao_bai_01.pdf</strong></span>
+                <div style="display:flex; gap:10px;">
+                  <a class="btn btn-ghost" href="pdfs/bao_cao_bai_01.pdf?v=2" target="_blank" rel="noopener">Mở tab mới</a>
+                  <a class="btn btn-primary" href="pdfs/bao_cao_bai_01.pdf?v=2" download>Tải PDF</a>
+                </div>
+              </div>
+              <iframe class="pdf-frame" src="pdfs/bao_cao_bai_01.pdf?v=2" title="Báo cáo Thao tác cơ bản với tệp tin và thư mục"></iframe>
+            </div>
+          </div>
 
-        <nav class="page-nav" aria-label="Điều hướng giữa các dự án">
-          <a class="btn btn-ghost" href="du-an.html">Quay lại Dự án</a>
-          <a class="btn btn-primary" href="du-an-02.html">Tiếp theo: Dự án 02</a>
-        </nav>
+          <div id="bai-hoc" class="detail-block prose">
+            <h2>4. Bài học rút ra</h2>
+            <p>Tổ chức dữ liệu chuẩn ngay từ đầu giúp tiết kiệm thời gian tìm kiếm tài liệu ôn thi, tránh lỗi mã hóa tên file khi tải lên LMS/Google Drive, và hạn chế rủi ro mất dữ liệu nhờ phân biệt rõ giữa xóa tạm (<code>Delete</code>) và xóa vĩnh viễn (<code>Shift + Delete</code>).</p>
+          </div>
+
+          <nav class="page-nav" aria-label="Điều hướng giữa các dự án">
+            <a class="btn btn-ghost" href="du-an.html">Quay lại Dự án</a>
+            <a class="btn btn-primary" href="du-an-02.html">Tiếp theo: Dự án 02</a>
+          </nav>
+        </div>
       </div>
     </section>
     
@@ -125,7 +140,11 @@
           <p>Email: <a href="mailto:25030599@sv.ussh.edu.vn">25030599@sv.ussh.edu.vn</a></p>
         </div>
         <div class="footer-links">
-          <p><a href="index.html">Trang chủ</a> · <a href="du-an.html">Tất cả dự án</a> · <a href="tong-ket.html">Tổng kết học phần</a></p>
+          <ul class="footer-nav">
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="du-an.html">Tất cả dự án</a></li>
+            <li><a href="tong-ket.html">Tổng kết học phần</a></li>
+          </ul>
         </div>
       </div>
     </div>

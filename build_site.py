@@ -33,16 +33,18 @@ def render_layout(page_title, active_nav, body_html, active_sub=""):
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{page_title} — Digital Portfolio | Lê Bạch Tuyết</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2316161A'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="assets/site/logo_lbt.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/site/logo_lbt.svg" alt="" width="34" height="34" />
         <span class="brand-name">Lê Bạch Tuyết</span>
       </a>
       <button type="button" class="nav-toggle" aria-expanded="false" aria-label="Mở menu điều hướng">Menu</button>
@@ -75,7 +77,11 @@ def render_layout(page_title, active_nav, body_html, active_sub=""):
           <p>Email: <a href="mailto:25030599@sv.ussh.edu.vn">25030599@sv.ussh.edu.vn</a></p>
         </div>
         <div class="footer-links">
-          <p><a href="index.html">Trang chủ</a> · <a href="du-an.html">Tất cả dự án</a> · <a href="tong-ket.html">Tổng kết học phần</a></p>
+          <ul class="footer-nav">
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="du-an.html">Tất cả dự án</a></li>
+            <li><a href="tong-ket.html">Tổng kết học phần</a></li>
+          </ul>
         </div>
       </div>
     </div>
@@ -96,12 +102,24 @@ def write_page(filename, html_text):
 # ==============================================================================
 # 1. TRANG CHỦ (index.html)
 # ==============================================================================
-index_body = """
+home_index_items = "\n".join(
+    f"""      <a class="home-index-item" href="{href}">
+        <span class="home-index-num">{num}</span>
+        <div class="home-index-body">
+          <h3>{title}</h3>
+          <p>{desc}</p>
+        </div>
+        <span class="home-index-cta">Xem hồ sơ</span>
+      </a>"""
+    for num, href, title, desc in PROJECTS_META
+)
+
+index_body = f"""
 <section class="hero">
   <img class="hero-bg" src="assets/site/hero_banner.jpg" alt="Minh họa Di sản số và Trí tuệ nhân tạo" />
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="container hero-content">
-    <div class="hero-kicker"><span class="seal-dot" aria-hidden="true"></span> Học phần VNU1001 · Kì 1 năm 2026–2027</div>
+    <div class="hero-kicker"><span class="seal-dot" aria-hidden="true"></span><span>Học phần VNU1001</span><span class="kicker-rule" aria-hidden="true"></span><span>Kì 1 năm 2026–2027</span></div>
     <h1>Digital Portfolio</h1>
     <p class="hero-subtitle">Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo — Hệ thống hóa 06 kỹ năng số cốt lõi, từ quản trị dữ liệu học thuật đến sáng tạo nội dung và đạo đức AI.</p>
     <div class="hero-actions">
@@ -149,17 +167,39 @@ index_body = """
 </section>
 
 <section class="section">
-  <div class="container prose">
-    <h2 class="section-heading">Định hướng học tập &amp; phát triển</h2>
-    <p>Trong bối cảnh chuyển đổi số và sự phát triển mạnh mẽ của Trí tuệ nhân tạo tạo sinh, tôi hướng tới việc kết hợp nền tảng kiến thức chuyên ngành với tư duy số hiện đại: làm chủ kỹ năng quản trị dữ liệu, tìm kiếm – thẩm định thông tin học thuật, khai thác AI có trách nhiệm và phối hợp hiệu quả trên các nền tảng cộng tác trực tuyến.</p>
-    <p>Sử dụng công cụ AI một cách thành thạo, luôn biết kiểm chứng, đối chiếu nguồn để tránh tin giả. Sẵn sàng học hỏi công nghệ mới, không ngại thay đổi.</p>
+  <div class="container">
+    <div class="editorial-split">
+      <div class="editorial-split-head">
+        <h2 class="section-heading">Định hướng học tập &amp; phát triển</h2>
+        <span class="editorial-rule" aria-hidden="true"></span>
+      </div>
+      <div class="prose">
+        <p>Trong bối cảnh chuyển đổi số và sự phát triển mạnh mẽ của Trí tuệ nhân tạo tạo sinh, tôi hướng tới việc kết hợp nền tảng kiến thức chuyên ngành với tư duy số hiện đại: làm chủ kỹ năng quản trị dữ liệu, tìm kiếm – thẩm định thông tin học thuật, khai thác AI có trách nhiệm và phối hợp hiệu quả trên các nền tảng cộng tác trực tuyến.</p>
+        <p>Sử dụng công cụ AI một cách thành thạo, luôn biết kiểm chứng, đối chiếu nguồn để tránh tin giả. Sẵn sàng học hỏi công nghệ mới, không ngại thay đổi.</p>
+      </div>
+    </div>
+
+    <div class="editorial-split">
+      <div class="editorial-split-head">
+        <h2 class="section-heading">Mục tiêu của Portfolio</h2>
+        <span class="editorial-rule" aria-hidden="true"></span>
+      </div>
+      <div class="prose">
+        <p>Digital Portfolio này được xây dựng nhằm hệ thống hóa toàn bộ 06 kỹ năng số cốt lõi đã thực hành trong học phần <em>Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</em>, lưu trữ minh chứng quá trình rèn luyện từ tư duy nền tảng đến sáng tạo nội dung đa phương tiện và giữ gìn liêm chính học thuật.</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="section">
-  <div class="container prose">
-    <h2 class="section-heading">Mục tiêu của Portfolio</h2>
-    <p>Digital Portfolio này được xây dựng nhằm hệ thống hóa toàn bộ 06 kỹ năng số cốt lõi đã thực hành trong học phần <em>Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</em>, lưu trữ minh chứng quá trình rèn luyện từ tư duy nền tảng đến sáng tạo nội dung đa phương tiện và giữ gìn liêm chính học thuật.</p>
+  <div class="container">
+    <div class="section-header-row">
+      <h2 class="section-heading">Danh mục 06 dự án thực hành</h2>
+      <a class="section-link" href="du-an.html">Xem tổng quan dự án</a>
+    </div>
+    <div class="home-index-list">
+{home_index_items}
+    </div>
   </div>
 </section>
 """
@@ -169,19 +209,24 @@ write_page("index.html", render_layout("Trang chủ", "home", index_body))
 # ==============================================================================
 # 2. TRANG DỰ ÁN TỔNG QUAN (du-an.html)
 # ==============================================================================
+jump_links = "\n".join(
+    f'      <a class="jump-pill" href="#du-an-{num}">Dự án {num}</a>'
+    for num, _, _, _ in PROJECTS_META
+)
+
 rows_html = []
 for idx, (num, href, title, desc) in enumerate(PROJECTS_META):
     rev_cls = " is-reversed" if idx % 2 == 1 else ""
     rows_html.append(f"""
-    <article class="project-row{rev_cls}">
-      <div class="project-thumb-wrap">
+    <article id="du-an-{num}" class="project-row{rev_cls}">
+      <a class="project-thumb-wrap" href="{href}">
         <img src="assets/site/du_an_{num}.jpg" alt="Minh họa Dự án {num}: {title}" />
-      </div>
+      </a>
       <div class="project-copy">
         <div class="project-seq">Dự án {num}</div>
         <h2>{title}</h2>
         <p>{desc}</p>
-        <a class="btn btn-primary" href="{href}">Xem thêm</a>
+        <a class="btn btn-primary" href="{href}">Xem chi tiết</a>
       </div>
     </article>
     """)
@@ -197,6 +242,9 @@ du_an_body = f"""
 
 <section class="section">
   <div class="container">
+    <nav class="project-jumpbar" aria-label="Điều hướng nhanh 06 dự án">
+{jump_links}
+    </nav>
     <div class="project-list">
       {"".join(rows_html)}
     </div>
@@ -220,40 +268,53 @@ def render_project_page(num, title, lead, objective_html, process_html, pdf_file
     </section>
 
     <section class="section">
-      <div class="container">
-        <div class="detail-block prose">
-          <h2>1. Mục tiêu nhiệm vụ</h2>
-          {objective_html}
-        </div>
+      <div class="container detail-layout">
+        <aside class="detail-toc" aria-label="Mục lục dự án">
+          <div class="toc-title">Mục lục</div>
+          <nav class="toc-nav">
+            <a href="#muc-tieu" class="is-current">1. Mục tiêu nhiệm vụ</a>
+            <a href="#quy-trinh">2. Quy trình &amp; Minh chứng</a>
+            <a href="#tai-lieu">3. Tài liệu đối chiếu</a>
+            <a href="#bai-hoc">4. Bài học rút ra</a>
+          </nav>
+          <a class="toc-download" href="pdfs/{pdf_file}?v=2" download>Tải báo cáo PDF</a>
+        </aside>
 
-        <div class="detail-block">
-          <h2>2. Quy trình thực hiện &amp; Minh chứng</h2>
-          {process_html}
-        </div>
-
-        <div class="detail-block">
-          <h2>3. Tài liệu đối chiếu</h2>
-          <div class="pdf-box">
-            <div class="pdf-toolbar">
-              <span>Tài liệu: <strong>{pdf_file}</strong></span>
-              <div style="display:flex; gap:10px;">
-                <a class="btn btn-ghost" href="pdfs/{pdf_file}?v=2" target="_blank" rel="noopener">Mở tab mới</a>
-                <a class="btn btn-primary" href="pdfs/{pdf_file}?v=2" download>Tải PDF</a>
-              </div>
-            </div>
-            <iframe class="pdf-frame" src="pdfs/{pdf_file}?v=2" title="Báo cáo {title}"></iframe>
+        <div class="detail-main">
+          <div id="muc-tieu" class="detail-block prose">
+            <h2>1. Mục tiêu nhiệm vụ</h2>
+            {objective_html}
           </div>
-        </div>
 
-        <div class="detail-block prose">
-          <h2>4. Bài học rút ra</h2>
-          {lesson_html}
-        </div>
+          <div id="quy-trinh" class="detail-block">
+            <h2>2. Quy trình thực hiện &amp; Minh chứng</h2>
+            {process_html}
+          </div>
 
-        <nav class="page-nav" aria-label="Điều hướng giữa các dự án">
-          <a class="btn btn-ghost" href="{prev_link}">{prev_label}</a>
-          <a class="btn btn-primary" href="{next_link}">{next_label}</a>
-        </nav>
+          <div id="tai-lieu" class="detail-block">
+            <h2>3. Tài liệu đối chiếu</h2>
+            <div class="pdf-box">
+              <div class="pdf-toolbar">
+                <span>Tài liệu: <strong>{pdf_file}</strong></span>
+                <div style="display:flex; gap:10px;">
+                  <a class="btn btn-ghost" href="pdfs/{pdf_file}?v=2" target="_blank" rel="noopener">Mở tab mới</a>
+                  <a class="btn btn-primary" href="pdfs/{pdf_file}?v=2" download>Tải PDF</a>
+                </div>
+              </div>
+              <iframe class="pdf-frame" src="pdfs/{pdf_file}?v=2" title="Báo cáo {title}"></iframe>
+            </div>
+          </div>
+
+          <div id="bai-hoc" class="detail-block prose">
+            <h2>4. Bài học rút ra</h2>
+            {lesson_html}
+          </div>
+
+          <nav class="page-nav" aria-label="Điều hướng giữa các dự án">
+            <a class="btn btn-ghost" href="{prev_link}">{prev_label}</a>
+            <a class="btn btn-primary" href="{next_link}">{next_label}</a>
+          </nav>
+        </div>
       </div>
     </section>
     """
@@ -504,29 +565,42 @@ tong_ket_body = """
 
 <section class="section">
   <div class="container">
-    <div class="reflection-grid">
-      <article class="reflection-card">
-        <h2>1. Nhìn lại hành trình học phần</h2>
-        <p>Từ những thao tác tổ chức tệp tin cơ bản ở tuần đầu tiên đến khi làm chủ kỹ thuật Prompting, hợp tác nhóm đa nền tảng, sáng tạo nội dung đa phương tiện và xác lập chuẩn mực đạo đức AI ở tuần cuối, học phần VNU1001 đã giúp tôi xây dựng nền tảng năng lực số toàn diện cho bậc đại học.</p>
+    <div class="epilogue-list">
+      <article class="epilogue-item">
+        <div class="epilogue-num" aria-hidden="true">I</div>
+        <div class="epilogue-body">
+          <h2>1. Nhìn lại hành trình học phần</h2>
+          <p>Từ những thao tác tổ chức tệp tin cơ bản ở tuần đầu tiên đến khi làm chủ kỹ thuật Prompting, hợp tác nhóm đa nền tảng, sáng tạo nội dung đa phương tiện và xác lập chuẩn mực đạo đức AI ở tuần cuối, học phần VNU1001 đã giúp tôi xây dựng nền tảng năng lực số toàn diện cho bậc đại học.</p>
+        </div>
       </article>
-      <article class="reflection-card">
-        <h2>2. Kỹ năng cốt lõi &amp; Khó khăn đã vượt qua</h2>
-        <p>Tôi đã khắc phục thói quen lưu file rời rạc bằng quy ước đặt tên chuẩn, thay thế việc tìm kiếm cảm tính bằng 6 toán tử nâng cao, vượt qua kết quả AI sáo rỗng nhờ khung R-C-T-F và xử lý triệt để xung đột Google Docs bằng quy tắc Vùng làm việc cùng Suggesting mode.</p>
+      <article class="epilogue-item">
+        <div class="epilogue-num" aria-hidden="true">II</div>
+        <div class="epilogue-body">
+          <h2>2. Kỹ năng cốt lõi &amp; Khó khăn đã vượt qua</h2>
+          <p>Tôi đã khắc phục thói quen lưu file rời rạc bằng quy ước đặt tên chuẩn, thay thế việc tìm kiếm cảm tính bằng 6 toán tử nâng cao, vượt qua kết quả AI sáo rỗng nhờ khung R-C-T-F và xử lý triệt để xung đột Google Docs bằng quy tắc Vùng làm việc cùng Suggesting mode.</p>
+        </div>
       </article>
-      <article class="reflection-card">
-        <h2>3. Góc nhìn về AI có trách nhiệm</h2>
-        <p>AI là công cụ khuếch đại năng lực chứ không thể thay thế tư duy phản biện của con người. Quy trình 4 bước C – K – B – T (Chủ động – Kiểm chứng – Biên tập – Trích dẫn) là kim chỉ nam giúp tôi khai thác công nghệ hiệu quả mà vẫn giữ vững liêm chính học thuật.</p>
+      <article class="epilogue-item">
+        <div class="epilogue-num" aria-hidden="true">III</div>
+        <div class="epilogue-body">
+          <h2>3. Góc nhìn về AI có trách nhiệm</h2>
+          <p>AI là công cụ khuếch đại năng lực chứ không thể thay thế tư duy phản biện của con người. Quy trình 4 bước C – K – B – T (Chủ động – Kiểm chứng – Biên tập – Trích dẫn) là kim chỉ nam giúp tôi khai thác công nghệ hiệu quả mà vẫn giữ vững liêm chính học thuật.</p>
+        </div>
       </article>
-      <article class="reflection-card">
-        <h2>4. Định hướng ứng dụng tương lai</h2>
-        <p>Tiếp tục ứng dụng hệ sinh thái công cụ số và AI vào việc đọc hiểu, nghiên cứu, số hóa và lan tỏa tri thức chuyên ngành trong các học phần chuyên sâu, khóa luận và các dự án cộng đồng sắp tới.</p>
+      <article class="epilogue-item">
+        <div class="epilogue-num" aria-hidden="true">IV</div>
+        <div class="epilogue-body">
+          <h2>4. Định hướng ứng dụng tương lai</h2>
+          <p>Tiếp tục ứng dụng hệ sinh thái công cụ số và AI vào việc đọc hiểu, nghiên cứu, số hóa và lan tỏa tri thức chuyên ngành trong các học phần chuyên sâu, khóa luận và các dự án cộng đồng sắp tới.</p>
+        </div>
       </article>
     </div>
 
     <div class="seal-signoff">
+      <img src="assets/site/logo_lbt.svg" alt="Ấn triện Lê Bạch Tuyết" width="60" height="60" />
       <div>
         <strong>Lê Bạch Tuyết (MSV: 25030599)</strong><br />
-        <span style="color: var(--muted-ink); font-size: 0.92rem;">Hoàn thành Digital Portfolio — Học phần VNU1001 (Kì 1 năm 2026–2027)</span>
+        <span class="seal-signoff-meta">Hoàn thành Digital Portfolio — Học phần VNU1001 (Kì 1 năm 2026–2027)</span>
       </div>
     </div>
 

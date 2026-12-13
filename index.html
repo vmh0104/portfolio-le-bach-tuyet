@@ -4,16 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Trang chủ — Digital Portfolio | Lê Bạch Tuyết</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2316161A'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="assets/site/logo_lbt.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/site/logo_lbt.svg" alt="" width="34" height="34" />
         <span class="brand-name">Lê Bạch Tuyết</span>
       </a>
       <button type="button" class="nav-toggle" aria-expanded="false" aria-label="Mở menu điều hướng">Menu</button>
@@ -45,7 +47,7 @@
   <img class="hero-bg" src="assets/site/hero_banner.jpg" alt="Minh họa Di sản số và Trí tuệ nhân tạo" />
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="container hero-content">
-    <div class="hero-kicker"><span class="seal-dot" aria-hidden="true"></span> Học phần VNU1001 · Kì 1 năm 2026–2027</div>
+    <div class="hero-kicker"><span class="seal-dot" aria-hidden="true"></span><span>Học phần VNU1001</span><span class="kicker-rule" aria-hidden="true"></span><span>Kì 1 năm 2026–2027</span></div>
     <h1>Digital Portfolio</h1>
     <p class="hero-subtitle">Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo — Hệ thống hóa 06 kỹ năng số cốt lõi, từ quản trị dữ liệu học thuật đến sáng tạo nội dung và đạo đức AI.</p>
     <div class="hero-actions">
@@ -93,17 +95,86 @@
 </section>
 
 <section class="section">
-  <div class="container prose">
-    <h2 class="section-heading">Định hướng học tập &amp; phát triển</h2>
-    <p>Trong bối cảnh chuyển đổi số và sự phát triển mạnh mẽ của Trí tuệ nhân tạo tạo sinh, tôi hướng tới việc kết hợp nền tảng kiến thức chuyên ngành với tư duy số hiện đại: làm chủ kỹ năng quản trị dữ liệu, tìm kiếm – thẩm định thông tin học thuật, khai thác AI có trách nhiệm và phối hợp hiệu quả trên các nền tảng cộng tác trực tuyến.</p>
-    <p>Sử dụng công cụ AI một cách thành thạo, luôn biết kiểm chứng, đối chiếu nguồn để tránh tin giả. Sẵn sàng học hỏi công nghệ mới, không ngại thay đổi.</p>
+  <div class="container">
+    <div class="editorial-split">
+      <div class="editorial-split-head">
+        <h2 class="section-heading">Định hướng học tập &amp; phát triển</h2>
+        <span class="editorial-rule" aria-hidden="true"></span>
+      </div>
+      <div class="prose">
+        <p>Trong bối cảnh chuyển đổi số và sự phát triển mạnh mẽ của Trí tuệ nhân tạo tạo sinh, tôi hướng tới việc kết hợp nền tảng kiến thức chuyên ngành với tư duy số hiện đại: làm chủ kỹ năng quản trị dữ liệu, tìm kiếm – thẩm định thông tin học thuật, khai thác AI có trách nhiệm và phối hợp hiệu quả trên các nền tảng cộng tác trực tuyến.</p>
+        <p>Sử dụng công cụ AI một cách thành thạo, luôn biết kiểm chứng, đối chiếu nguồn để tránh tin giả. Sẵn sàng học hỏi công nghệ mới, không ngại thay đổi.</p>
+      </div>
+    </div>
+
+    <div class="editorial-split">
+      <div class="editorial-split-head">
+        <h2 class="section-heading">Mục tiêu của Portfolio</h2>
+        <span class="editorial-rule" aria-hidden="true"></span>
+      </div>
+      <div class="prose">
+        <p>Digital Portfolio này được xây dựng nhằm hệ thống hóa toàn bộ 06 kỹ năng số cốt lõi đã thực hành trong học phần <em>Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</em>, lưu trữ minh chứng quá trình rèn luyện từ tư duy nền tảng đến sáng tạo nội dung đa phương tiện và giữ gìn liêm chính học thuật.</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="section">
-  <div class="container prose">
-    <h2 class="section-heading">Mục tiêu của Portfolio</h2>
-    <p>Digital Portfolio này được xây dựng nhằm hệ thống hóa toàn bộ 06 kỹ năng số cốt lõi đã thực hành trong học phần <em>Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</em>, lưu trữ minh chứng quá trình rèn luyện từ tư duy nền tảng đến sáng tạo nội dung đa phương tiện và giữ gìn liêm chính học thuật.</p>
+  <div class="container">
+    <div class="section-header-row">
+      <h2 class="section-heading">Danh mục 06 dự án thực hành</h2>
+      <a class="section-link" href="du-an.html">Xem tổng quan dự án</a>
+    </div>
+    <div class="home-index-list">
+      <a class="home-index-item" href="du-an-01.html">
+        <span class="home-index-num">01</span>
+        <div class="home-index-body">
+          <h3>Thao tác cơ bản với tệp tin và thư mục</h3>
+          <p>Chuẩn hóa cây thư mục, quy tắc đặt tên không dấu và thực hành quản lý tệp tin an toàn trên File Explorer.</p>
+        </div>
+        <span class="home-index-cta">Xem hồ sơ</span>
+      </a>
+      <a class="home-index-item" href="du-an-02.html">
+        <span class="home-index-num">02</span>
+        <div class="home-index-body">
+          <h3>Tìm kiếm và đánh giá thông tin học thuật</h3>
+          <p>Kết hợp 6 toán tử tìm kiếm nâng cao và thẩm định 10 nguồn tư liệu ngành Hán Nôm theo chuẩn trích dẫn Harvard.</p>
+        </div>
+        <span class="home-index-cta">Xem hồ sơ</span>
+      </a>
+      <a class="home-index-item" href="du-an-03.html">
+        <span class="home-index-num">03</span>
+        <div class="home-index-body">
+          <h3>Viết Prompt hiệu quả cho các tác vụ học tập</h3>
+          <p>Thử nghiệm 3 tác vụ học tập qua 3 cấp độ Prompt theo khung R-C-T-F trên ChatGPT kèm phân tích cơ chế phản hồi.</p>
+        </div>
+        <span class="home-index-cta">Xem hồ sơ</span>
+      </a>
+      <a class="home-index-item" href="du-an-04.html">
+        <span class="home-index-num">04</span>
+        <div class="home-index-body">
+          <h3>Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm</h3>
+          <p>Phối hợp 4 nền tảng (Trello, Google Docs, Google Drive, Zalo) với quy trình xử lý xung đột và đồng bộ tiến độ.</p>
+        </div>
+        <span class="home-index-cta">Xem hồ sơ</span>
+      </a>
+      <a class="home-index-item" href="du-an-05.html">
+        <span class="home-index-num">05</span>
+        <div class="home-index-body">
+          <h3>Sử dụng AI tạo sinh hỗ trợ sáng tạo nội dung</h3>
+          <p>Dự án đa phương tiện “Chạm vào Di sản Hán Nôm cho Gen Z” kết hợp 3 công cụ AI tạo sinh và biên tập của con người.</p>
+        </div>
+        <span class="home-index-cta">Xem hồ sơ</span>
+      </a>
+      <a class="home-index-item" href="du-an-06.html">
+        <span class="home-index-num">06</span>
+        <div class="home-index-body">
+          <h3>Sử dụng AI có trách nhiệm trong học tập và nghiên cứu</h3>
+          <p>Nghiên cứu chính sách ĐHQGHN, nhật ký sử dụng AI minh bạch chuẩn APA 7th, 6 nguyên tắc cá nhân và Infographic C-K-B-T.</p>
+        </div>
+        <span class="home-index-cta">Xem hồ sơ</span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -117,7 +188,11 @@
           <p>Email: <a href="mailto:25030599@sv.ussh.edu.vn">25030599@sv.ussh.edu.vn</a></p>
         </div>
         <div class="footer-links">
-          <p><a href="index.html">Trang chủ</a> · <a href="du-an.html">Tất cả dự án</a> · <a href="tong-ket.html">Tổng kết học phần</a></p>
+          <ul class="footer-nav">
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="du-an.html">Tất cả dự án</a></li>
+            <li><a href="tong-ket.html">Tổng kết học phần</a></li>
+          </ul>
         </div>
       </div>
     </div>

@@ -4,16 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dự án 06: Sử dụng AI có trách nhiệm trong học tập và nghiên cứu — Digital Portfolio | Lê Bạch Tuyết</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2316161A'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="assets/site/logo_lbt.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/site/logo_lbt.svg" alt="" width="34" height="34" />
         <span class="brand-name">Lê Bạch Tuyết</span>
       </a>
       <button type="button" class="nav-toggle" aria-expanded="false" aria-label="Mở menu điều hướng">Menu</button>
@@ -50,15 +52,27 @@
     </section>
 
     <section class="section">
-      <div class="container">
-        <div class="detail-block prose">
-          <h2>1. Mục tiêu nhiệm vụ</h2>
-          <p>Tìm hiểu quy chế liêm chính học thuật về AI tại ĐHQGHN, thực hành một nhiệm vụ môn Chủ nghĩa xã hội khoa học có ghi nhật ký prompt – kiểm chứng – biên tập – trích dẫn APA 7th, phân tích 3 vấn đề đạo đức cốt lõi và thiết kế Infographic chuẩn mực.</p>
-        </div>
+      <div class="container detail-layout">
+        <aside class="detail-toc" aria-label="Mục lục dự án">
+          <div class="toc-title">Mục lục</div>
+          <nav class="toc-nav">
+            <a href="#muc-tieu" class="is-current">1. Mục tiêu nhiệm vụ</a>
+            <a href="#quy-trinh">2. Quy trình &amp; Minh chứng</a>
+            <a href="#tai-lieu">3. Tài liệu đối chiếu</a>
+            <a href="#bai-hoc">4. Bài học rút ra</a>
+          </nav>
+          <a class="toc-download" href="pdfs/bai_06.pdf?v=2" download>Tải báo cáo PDF</a>
+        </aside>
 
-        <div class="detail-block">
-          <h2>2. Quy trình thực hiện &amp; Minh chứng</h2>
-          
+        <div class="detail-main">
+          <div id="muc-tieu" class="detail-block prose">
+            <h2>1. Mục tiêu nhiệm vụ</h2>
+            <p>Tìm hiểu quy chế liêm chính học thuật về AI tại ĐHQGHN, thực hành một nhiệm vụ môn Chủ nghĩa xã hội khoa học có ghi nhật ký prompt – kiểm chứng – biên tập – trích dẫn APA 7th, phân tích 3 vấn đề đạo đức cốt lõi và thiết kế Infographic chuẩn mực.</p>
+          </div>
+
+          <div id="quy-trinh" class="detail-block">
+            <h2>2. Quy trình thực hiện &amp; Minh chứng</h2>
+            
     <div class="callout-panel">
       <strong>Bộ 6 Nguyên tắc Cá nhân:</strong> (1) Chủ thể tư duy (Human-in-the-loop) · (2) Kiểm chứng đa chiều với giáo trình gốc · (3) Minh bạch và trích dẫn chuẩn APA 7th · (4) Không sao chép nguyên văn · (5) Bảo vệ dữ liệu mật &amp; bản quyền · (6) Học tập bền vững, dùng AI để phản biện ngược.
     </div>
@@ -69,31 +83,32 @@
       </figure>
     </div>
     
-        </div>
-
-        <div class="detail-block">
-          <h2>3. Tài liệu đối chiếu</h2>
-          <div class="pdf-box">
-            <div class="pdf-toolbar">
-              <span>Tài liệu: <strong>bai_06.pdf</strong></span>
-              <div style="display:flex; gap:10px;">
-                <a class="btn btn-ghost" href="pdfs/bai_06.pdf?v=2" target="_blank" rel="noopener">Mở tab mới</a>
-                <a class="btn btn-primary" href="pdfs/bai_06.pdf?v=2" download>Tải PDF</a>
-              </div>
-            </div>
-            <iframe class="pdf-frame" src="pdfs/bai_06.pdf?v=2" title="Báo cáo Sử dụng AI có trách nhiệm trong học tập và nghiên cứu"></iframe>
           </div>
-        </div>
 
-        <div class="detail-block prose">
-          <h2>4. Bài học rút ra</h2>
-          <p>Ranh giới giữa hỗ trợ hợp lý và gian lận nằm ở việc ai là chủ thể tư duy. Tuân thủ mô hình 4 bước <strong>C – K – B – T</strong> (<em>Chủ động – Kiểm chứng – Biên tập – Trích dẫn</em>) giúp sinh viên tận dụng sức mạnh AI mà vẫn giữ trọn giá trị tri thức thực chất.</p>
-        </div>
+          <div id="tai-lieu" class="detail-block">
+            <h2>3. Tài liệu đối chiếu</h2>
+            <div class="pdf-box">
+              <div class="pdf-toolbar">
+                <span>Tài liệu: <strong>bai_06.pdf</strong></span>
+                <div style="display:flex; gap:10px;">
+                  <a class="btn btn-ghost" href="pdfs/bai_06.pdf?v=2" target="_blank" rel="noopener">Mở tab mới</a>
+                  <a class="btn btn-primary" href="pdfs/bai_06.pdf?v=2" download>Tải PDF</a>
+                </div>
+              </div>
+              <iframe class="pdf-frame" src="pdfs/bai_06.pdf?v=2" title="Báo cáo Sử dụng AI có trách nhiệm trong học tập và nghiên cứu"></iframe>
+            </div>
+          </div>
 
-        <nav class="page-nav" aria-label="Điều hướng giữa các dự án">
-          <a class="btn btn-ghost" href="du-an-05.html">Trước: Dự án 05</a>
-          <a class="btn btn-primary" href="tong-ket.html">Tiếp theo: Tổng kết</a>
-        </nav>
+          <div id="bai-hoc" class="detail-block prose">
+            <h2>4. Bài học rút ra</h2>
+            <p>Ranh giới giữa hỗ trợ hợp lý và gian lận nằm ở việc ai là chủ thể tư duy. Tuân thủ mô hình 4 bước <strong>C – K – B – T</strong> (<em>Chủ động – Kiểm chứng – Biên tập – Trích dẫn</em>) giúp sinh viên tận dụng sức mạnh AI mà vẫn giữ trọn giá trị tri thức thực chất.</p>
+          </div>
+
+          <nav class="page-nav" aria-label="Điều hướng giữa các dự án">
+            <a class="btn btn-ghost" href="du-an-05.html">Trước: Dự án 05</a>
+            <a class="btn btn-primary" href="tong-ket.html">Tiếp theo: Tổng kết</a>
+          </nav>
+        </div>
       </div>
     </section>
     
@@ -107,7 +122,11 @@
           <p>Email: <a href="mailto:25030599@sv.ussh.edu.vn">25030599@sv.ussh.edu.vn</a></p>
         </div>
         <div class="footer-links">
-          <p><a href="index.html">Trang chủ</a> · <a href="du-an.html">Tất cả dự án</a> · <a href="tong-ket.html">Tổng kết học phần</a></p>
+          <ul class="footer-nav">
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="du-an.html">Tất cả dự án</a></li>
+            <li><a href="tong-ket.html">Tổng kết học phần</a></li>
+          </ul>
         </div>
       </div>
     </div>
