@@ -37,14 +37,13 @@ def render_layout(page_title, active_nav, body_html, active_sub=""):
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=3" />
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="index.html">
-        <img class="brand-logo" src="assets/site/logo_lbt.svg" alt="" width="34" height="34" />
         <span class="brand-name">Lê Bạch Tuyết</span>
       </a>
       <button type="button" class="nav-toggle" aria-expanded="false" aria-label="Mở menu điều hướng">Menu</button>
@@ -87,7 +86,7 @@ def render_layout(page_title, active_nav, body_html, active_sub=""):
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=3"></script>
 </body>
 </html>
 """
@@ -102,19 +101,7 @@ def write_page(filename, html_text):
 # ==============================================================================
 # 1. TRANG CHỦ (index.html)
 # ==============================================================================
-home_index_items = "\n".join(
-    f"""      <a class="home-index-item" href="{href}">
-        <span class="home-index-num">{num}</span>
-        <div class="home-index-body">
-          <h3>{title}</h3>
-          <p>{desc}</p>
-        </div>
-        <span class="home-index-cta">Xem hồ sơ</span>
-      </a>"""
-    for num, href, title, desc in PROJECTS_META
-)
-
-index_body = f"""
+index_body = """
 <section class="hero">
   <img class="hero-bg" src="assets/site/hero_banner.jpg" alt="Minh họa Di sản số và Trí tuệ nhân tạo" />
   <div class="hero-scrim" aria-hidden="true"></div>
@@ -187,18 +174,6 @@ index_body = f"""
       <div class="prose">
         <p>Digital Portfolio này được xây dựng nhằm hệ thống hóa toàn bộ 06 kỹ năng số cốt lõi đã thực hành trong học phần <em>Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</em>, lưu trữ minh chứng quá trình rèn luyện từ tư duy nền tảng đến sáng tạo nội dung đa phương tiện và giữ gìn liêm chính học thuật.</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-header-row">
-      <h2 class="section-heading">Danh mục 06 dự án thực hành</h2>
-      <a class="section-link" href="du-an.html">Xem tổng quan dự án</a>
-    </div>
-    <div class="home-index-list">
-{home_index_items}
     </div>
   </div>
 </section>
@@ -597,7 +572,6 @@ tong_ket_body = """
     </div>
 
     <div class="seal-signoff">
-      <img src="assets/site/logo_lbt.svg" alt="Ấn triện Lê Bạch Tuyết" width="60" height="60" />
       <div>
         <strong>Lê Bạch Tuyết (MSV: 25030599)</strong><br />
         <span class="seal-signoff-meta">Hoàn thành Digital Portfolio — Học phần VNU1001 (Kì 1 năm 2026–2027)</span>
