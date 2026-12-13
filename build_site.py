@@ -6,7 +6,7 @@ PROJECTS_META = [
     ("01", "du-an-01.html", "Thao tác cơ bản với tệp tin và thư mục",
      "Chuẩn hóa cây thư mục, quy tắc đặt tên không dấu và thực hành quản lý tệp tin an toàn trên File Explorer."),
     ("02", "du-an-02.html", "Tìm kiếm và đánh giá thông tin học thuật",
-     "Kết hợp 6 toán tử tìm kiếm nâng cao và thẩm định 10 nguồn tư liệu ngành Hán Nôm theo chuẩn trích dẫn Harvard."),
+     "Khảo sát nguồn tài liệu Hán Nôm giai đoạn Lê Trung hưng – thế kỷ XVIII tại Bắc Bộ với nhật ký 4 nhóm nguồn, 6 toán tử và đánh giá hạn chế phương pháp."),
     ("03", "du-an-03.html", "Viết Prompt hiệu quả cho các tác vụ học tập",
      "Thử nghiệm 3 tác vụ học tập qua 3 cấp độ Prompt theo khung R-C-T-F trên ChatGPT kèm phân tích cơ chế phản hồi."),
     ("04", "du-an-04.html", "Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm",
@@ -245,7 +245,7 @@ def render_project_page(num, title, lead, objective_html, process_html, pdf_file
             <a href="#tai-lieu">3. Tài liệu đối chiếu</a>
             <a href="#bai-hoc">4. Bài học rút ra</a>
           </nav>
-          <a class="toc-download" href="pdfs/{pdf_file}?v=2" download>Tải báo cáo PDF</a>
+          <a class="toc-download" href="pdfs/{pdf_file}?v=3" download>Tải báo cáo PDF</a>
         </aside>
 
         <div class="detail-main">
@@ -265,11 +265,11 @@ def render_project_page(num, title, lead, objective_html, process_html, pdf_file
               <div class="pdf-toolbar">
                 <span>Tài liệu: <strong>{pdf_file}</strong></span>
                 <div style="display:flex; gap:10px;">
-                  <a class="btn btn-ghost" href="pdfs/{pdf_file}?v=2" target="_blank" rel="noopener">Mở tab mới</a>
-                  <a class="btn btn-primary" href="pdfs/{pdf_file}?v=2" download>Tải PDF</a>
+                  <a class="btn btn-ghost" href="pdfs/{pdf_file}?v=3" target="_blank" rel="noopener">Mở tab mới</a>
+                  <a class="btn btn-primary" href="pdfs/{pdf_file}?v=3" download>Tải PDF</a>
                 </div>
               </div>
-              <iframe class="pdf-frame" src="pdfs/{pdf_file}?v=2" title="Báo cáo {title}"></iframe>
+              <iframe class="pdf-frame" src="pdfs/{pdf_file}?v=3" title="Báo cáo {title}"></iframe>
             </div>
           </div>
 
@@ -338,40 +338,65 @@ render_project_page(
 render_project_page(
     "02",
     "Tìm kiếm và đánh giá thông tin học thuật",
-    "Nhiệm vụ 2 (Bài 2 — Mục 2.4): Khảo sát và thẩm định 10 nguồn tài liệu nghiên cứu văn học – lịch sử Việt Nam qua di sản Hán Nôm.",
-    "<p>Vận dụng linh hoạt hơn 4 toán tử tìm kiếm nâng cao trên Google Scholar và các cơ sở dữ liệu chuyên ngành để thu thập 10 tài liệu học thuật uy tín (5 bài báo khoa học, 3 sách chuyên khảo, 1 CSDL Viện Hán Nôm, 1 nguồn mở), đánh giá độ tin cậy theo 5 tiêu chí và trích dẫn chuẩn Harvard.</p>",
+    "Nhiệm vụ 2 (Bài 2 — Mục 2.4): Khảo sát và đánh giá nguồn tài liệu nghiên cứu văn học – lịch sử Việt Nam qua di sản Hán Nôm giai đoạn Lê Trung hưng – thế kỷ XVIII tại Bắc Bộ trong bối cảnh chuyển đổi số.",
     """
-    <h3>Chiến lược sử dụng 6 toán tử tìm kiếm nâng cao</h3>
+    <p>Báo cáo khoanh vùng rõ đối tượng khảo sát là <strong>văn bản Hán Nôm chữ viết</strong> (thư tịch văn học – chính sử, văn khắc bia đá) và <strong>hệ thống chữ Nôm – từ vựng Hán Việt</strong> trong giai đoạn <strong>Lê Trung hưng – thế kỷ XVIII tại vùng châu thổ Bắc Bộ</strong>, đặt trong bối cảnh chuyển đổi số và bảo tồn di sản hiện nay (2002–2023).</p>
+    <div class="callout-panel">
+      <strong>Hai câu hỏi nghiên cứu định hướng (RQ1 &amp; RQ2):</strong><br/>
+      • <strong>RQ1 (Phương pháp &amp; Hạn chế):</strong> Những phương pháp nào (phê bình văn bản, điền dã văn khắc, ngôn ngữ học so sánh, ứng dụng công nghệ số) đang được dùng và có hạn chế gì khi nghiên cứu văn học – lịch sử Việt Nam qua di sản Hán Nôm giai đoạn Lê Trung hưng – thế kỷ XVIII ở Bắc Bộ?<br/>
+      • <strong>RQ2 (Độ tin cậy &amp; Mức độ phù hợp):</strong> 10 nguồn tài liệu thuộc 4 nhóm (5 bài báo khoa học, 3 sách chuyên khảo, 1 CSDL số, 1 nguồn mở) đạt độ tin cậy và mức độ còn phù hợp ra sao với câu hỏi nghiên cứu trong bối cảnh số hóa hiện nay?
+    </div>
+    """,
+    """
+    <h3>Nhật ký tìm kiếm theo 4 nhóm nguồn (Nơi tìm – Từ khóa – Tài liệu tìm được)</h3>
     <div class="data-table-wrap">
       <table class="data-table">
-        <thead><tr><th>Toán tử</th><th>Câu truy vấn thực tế</th><th>Mục đích lọc kết quả</th></tr></thead>
+        <thead><tr><th>Nhóm nguồn &amp; Nơi tìm kiếm</th><th>Từ khóa &amp; Chuỗi truy vấn (6 toán tử)</th><th>Tài liệu tìm được (STT)</th></tr></thead>
         <tbody>
-          <tr><td><code>""</code></td><td><code>"phê bình văn bản" "Hán Nôm"</code></td><td>Khớp chính xác cụm thuật ngữ chuyên ngành văn bản học.</td></tr>
-          <tr><td><code>site:</code></td><td><code>"di sản Hán Nôm" site:vass.gov.vn</code></td><td>Giới hạn trong cổng thông tin Viện Hàn lâm KHXH Việt Nam.</td></tr>
-          <tr><td><code>filetype:</code></td><td><code>"chữ Nôm" "phương pháp nghiên cứu" filetype:pdf</code></td><td>Tìm trực tiếp bài báo, luận án bản đầy đủ định dạng PDF.</td></tr>
-          <tr><td><code>intitle:</code></td><td><code>intitle:"văn khắc Hán Nôm" Lê Trung hưng</code></td><td>Buộc từ khóa cốt lõi xuất hiện ngay ở tiêu đề công trình.</td></tr>
-          <tr><td><code>AND / OR</code></td><td><code>("số hóa" OR "công nghệ số") AND "di sản Hán Nôm"</code></td><td>Mở rộng đồng thời hai hướng tiếp cận số hóa di sản.</td></tr>
-          <tr><td><code>-</code></td><td><code>"từ điển chữ Nôm" -site:blogspot.com</code></td><td>Loại trừ blog cá nhân thiếu kiểm duyệt học thuật.</td></tr>
+          <tr>
+            <td><strong>Nhóm 1: Tạp chí khoa học</strong><br/>Google Scholar, VASS (<code>vass.gov.vn</code>), VJOL</td>
+            <td><code>"phê bình văn bản" "Hán Nôm" filetype:pdf</code>; <code>"chữ Nôm" "phương pháp nghiên cứu" filetype:pdf</code>; <code>intitle:"văn khắc Hán Nôm" "Lê Trung hưng"</code>; <code>("số hóa" OR "công nghệ số") AND "di sản Hán Nôm"</code>; <code>"từ Hán Việt" "văn bản Hán Nôm" "thế kỷ XVIII"</code></td>
+            <td><strong>5 bài báo khoa học:</strong> <code>[1]</code> Thẩm (2018), <code>[2]</code> Cường (2020), <code>[3]</code> Sử (2021), <code>[4]</code> Sửu (2019), <code>[5]</code> Tấn (2022)</td>
+          </tr>
+          <tr>
+            <td><strong>Nhóm 2: Sách chuyên khảo</strong><br/>OPAC Thư viện Quốc gia (<code>nlv.gov.vn</code>), VNU-LIC</td>
+            <td><code>"Địa chí văn hóa Hán Nôm Việt Nam" "Phan Huy Lê"</code>; <code>"Di sản Hán Nôm Việt Nam" "Thư mục đề yếu"</code>; <code>"Chữ Nôm" "Nguồn gốc" "Cấu tạo" "Đào Duy Anh"</code></td>
+            <td><strong>3 sách chuyên khảo:</strong> <code>[6]</code> Phan Huy Lê (2012), <code>[7]</code> Trần Nghĩa &amp; Viện Hán Nôm (2002), <code>[8]</code> Đào Duy Anh (2005)</td>
+          </tr>
+          <tr>
+            <td><strong>Nhóm 3: CSDL học thuật sơ cấp</strong><br/>Cổng Viện Nghiên cứu Hán Nôm (<code>vass.gov.vn</code>)</td>
+            <td><code>"Thư viện số" "Văn bản Hán Nôm" site:vass.gov.vn</code>; <code>"di sản Hán Nôm" site:hannom.vass.gov.vn</code></td>
+            <td><strong>1 CSDL học thuật:</strong> <code>[9]</code> Thư viện số Văn bản Hán Nôm Việt Nam (2023)</td>
+          </tr>
+          <tr>
+            <td><strong>Nhóm 4: Nguồn mở Internet</strong><br/>Google Search (lọc loại trừ) &amp; <code>nomfoundation.org</code></td>
+            <td><code>"từ điển chữ Nôm" -site:blogspot.com -quảng_cáo</code>; <code>"Nom Foundation" site:nomfoundation.org</code></td>
+            <td><strong>1 nguồn mở uy tín:</strong> <code>[10]</code> Tra cứu Từ điển chữ Nôm trực tuyến (2020)</td>
+          </tr>
         </tbody>
       </table>
     </div>
-    <h3>Tổng hợp xếp hạng độ tin cậy 10 nguồn (Tiêu biểu)</h3>
+    <h3>Đánh giá 10 nguồn: Độ tin cậy, Hạn chế phương pháp &amp; Mức độ phù hợp RQ1/RQ2</h3>
     <div class="data-table-wrap">
       <table class="data-table">
-        <thead><tr><th>STT</th><th>Tài liệu &amp; Tác giả</th><th>Loại nguồn</th><th>Đánh giá</th></tr></thead>
+        <thead><tr><th>STT</th><th>Tài liệu &amp; Loại nguồn</th><th>Hạn chế phương pháp &amp; phạm vi</th><th>Mức độ phù hợp RQ1/RQ2 &amp; Xếp hạng</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>Vấn đề phê bình văn bản trong nghiên cứu văn học Hán Nôm (Trịnh Khắc Thẩm, 2018)</td><td>Tạp chí Hán Nôm</td><td>Rất cao (5/5)</td></tr>
-          <tr><td>2</td><td>Chữ Nôm và các phương pháp nghiên cứu chữ Nôm (Nguyễn Tuấn Cường, 2020)</td><td>Tạp chí Ngôn ngữ học</td><td>Rất cao (5/5)</td></tr>
-          <tr><td>3</td><td>Khảo sát văn khắc Hán Nôm thời Lê Trung hưng (Nguyễn Sử, 2021)</td><td>Tạp chí KHXH VN</td><td>Rất cao (5/5)</td></tr>
-          <tr><td>4–5</td><td>Ứng dụng công nghệ số bảo tồn di sản (Lâm Thị Mỹ Sửu, 2019) &amp; Ngữ nghĩa từ Hán Việt (Lê Văn Tấn, 2022)</td><td>Bài báo khoa học</td><td>Cao (4.5/5)</td></tr>
-          <tr><td>6–8</td><td>Địa chí văn hóa Hán Nôm (Phan Huy Lê, 2012); Thư mục đề yếu (Trần Nghĩa, 2002); Chữ Nôm (Đào Duy Anh, 2005)</td><td>Sách chuyên khảo</td><td>Rất cao (5/5)</td></tr>
-          <tr><td>9–10</td><td>Thư viện số Viện Hán Nôm (2023) &amp; Từ điển Nom Foundation (2020)</td><td>CSDL &amp; Nguồn mở</td><td>4/5 – 5/5</td></tr>
+          <tr><td>1</td><td>Vấn đề phê bình văn bản trong nghiên cứu văn học Hán Nôm (Trịnh Khắc Thẩm, 2018) — <em>Bài báo: Tạp chí Hán Nôm</em></td><td>Phê bình văn bản định tính thủ công, phụ thuộc kinh nghiệm cá nhân; chưa tích hợp so sánh định lượng số.</td><td><strong>Rất phù hợp (Trực tiếp RQ1)</strong> — 5/5</td></tr>
+          <tr><td>2</td><td>Chữ Nôm và các phương pháp nghiên cứu chữ Nôm (Nguyễn Tuấn Cường, 2020) — <em>Bài báo: Tạp chí Ngôn ngữ học</em></td><td>Tổng quan diện rộng nhiều thời kỳ; chưa đi sâu trường hợp thực nghiệm riêng giai đoạn Lê Trung hưng – TK XVIII.</td><td><strong>Phù hợp cao (RQ1 &amp; RQ2)</strong> — 5/5</td></tr>
+          <tr><td>3</td><td>Khảo sát văn khắc Hán Nôm thời Lê Trung hưng tại Bắc Bộ (Nguyễn Sử, 2021) — <em>Bài báo: Tạp chí KHXH VN</em></td><td>Điền dã – dập thác bản phụ thuộc tình trạng bảo tồn vật lý của bia đá (mờ, vỡ) và giới hạn vùng Bắc Bộ.</td><td><strong>Rất phù hợp (Trực tiếp RQ1 &amp; RQ2)</strong> — 5/5</td></tr>
+          <tr><td>4</td><td>Ứng dụng công nghệ số bảo tồn di sản Hán Nôm (Lâm Thị Mỹ Sửu, 2019) — <em>Bài báo: Tạp chí Di sản Văn hóa</em></td><td>Thiên về mô tả mô hình; thiếu thực nghiệm dài hạn về tỷ lệ nhận dạng OCR/AI và công nghệ 2019 đã chậm hơn AI hiện nay.</td><td><strong>Phù hợp khá (RQ2 — cần cập nhật)</strong> — 4.5/5</td></tr>
+          <tr><td>5</td><td>So sánh ngữ nghĩa từ Hán Việt trong văn bản Hán Nôm TK XVIII (Lê Văn Tấn, 2022) — <em>Bài báo: Tạp chí Từ điển học &amp; BKT</em></td><td>Ngữ liệu thiên về chính sử và văn bản bác học thế kỷ XVIII, chưa bao quát văn khắc làng xã / văn bản dân gian.</td><td><strong>Rất phù hợp (Trực tiếp RQ1)</strong> — 4.5/5</td></tr>
+          <tr><td>6</td><td>Địa chí văn hóa Hán Nôm Việt Nam (Phan Huy Lê chủ biên, 2012) — <em>Sách chuyên khảo: NXB Thế giới</em></td><td>Biên soạn tập thể nên độ sâu không đồng đều; dữ liệu dừng ở mốc 2012, chưa cập nhật phát hiện/số hóa mới.</td><td><strong>Phù hợp bối cảnh nền (RQ1)</strong> — 4.5/5</td></tr>
+          <tr><td>7</td><td>Di sản Hán Nôm Việt Nam - Thư mục đề yếu (Trần Nghĩa &amp; Viện Hán Nôm, 2002) — <em>Sách chuyên khảo: NXB KHXH</em></td><td>Thư mục học truyền thống chỉ có đề yếu và ký hiệu kho (không có toàn văn), chốt danh mục năm 2002.</td><td><strong>Phù hợp công cụ định vị (RQ2)</strong> — 5/5</td></tr>
+          <tr><td>8</td><td>Chữ Nôm: Nguồn gốc - Cấu tạo - Diễn biến (Đào Duy Anh, 2005) — <em>Sách chuyên khảo: NXB Giáo dục</em></td><td>Ngữ văn học lịch sử kinh điển; chưa cập nhật kết quả tái lập âm cổ mới và kho ngữ liệu điện tử.</td><td><strong>Phù hợp lý luận nền (RQ1)</strong> — 4.5/5</td></tr>
+          <tr><td>9</td><td>Thư viện số Văn bản Hán Nôm Việt Nam (Viện Nghiên cứu Hán Nôm, 2023) — <em>CSDL Học thuật (VASS)</em></td><td>Chất lượng ảnh scan chưa đồng đều, hạn chế tìm kiếm toàn văn (full-text) và giới hạn quyền truy cập một số tư liệu.</td><td><strong>Rất phù hợp (Sơ cấp lõi RQ1 &amp; RQ2)</strong> — 5/5</td></tr>
+          <tr><td>10</td><td>Tra cứu Từ điển chữ Nôm trực tuyến (Nom Foundation, 2020) — <em>Nguồn mở Internet</em></td><td>Dữ liệu thứ cấp/cộng đồng, thiếu văn cảnh lịch sử cho dị thể chữ Nôm hiếm gặp thế kỷ XVIII.</td><td><strong>Phù hợp tra cứu bổ trợ (RQ2)</strong> — 4/5</td></tr>
         </tbody>
       </table>
     </div>
     """,
     "bai_02.pdf",
-    "<p>Trong nghiên cứu ngành Hán Nôm, nguồn mở trực tuyến chỉ đóng vai trò tra cứu nhanh ban đầu; mọi kết luận học thuật cần được đối chiếu chéo với nguồn sơ cấp từ Viện Nghiên cứu Hán Nôm và các bài báo phản biện ngang hàng.</p>",
+    "<p>Việc khoanh vùng rõ nhóm tư liệu (thư tịch và văn khắc), giai đoạn (Lê Trung hưng – thế kỷ XVIII tại Bắc Bộ) và bối cảnh chuyển đổi số giúp lọc đúng trọng tâm từ khóa theo từng kho nguồn. Quan trọng hơn, đánh giá nguồn không dừng ở uy tín tác giả hay tạp chí mà phải chỉ ra hạn chế phương pháp của từng công trình và phân tầng kết hợp (tầng lõi sơ cấp – tầng phương pháp/số hóa – tầng nền tảng bổ trợ) để trả lời trọn vẹn câu hỏi nghiên cứu.</p>",
     "du-an-01.html", "Trước: Dự án 01",
     "du-an-03.html", "Tiếp theo: Dự án 03"
 )
