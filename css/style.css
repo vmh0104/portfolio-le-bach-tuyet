@@ -39,6 +39,7 @@ body {
   position: relative;
   margin: 0;
   background-color: var(--bg-lacquer);
+  background-image: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(215, 168, 110, 0.06), transparent 65%);
   color: var(--paper-text);
   font-family: var(--font-body);
   font-size: 16px;
@@ -54,7 +55,8 @@ body::before {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.03;
+  opacity: 0.065;
+  mix-blend-mode: soft-light;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
 }
 
@@ -96,10 +98,11 @@ a:hover {
   top: 0;
   left: 0;
   right: 0;
-  height: 2px;
+  height: 3px;
   z-index: 80;
   pointer-events: none;
   background: linear-gradient(90deg, var(--vermilion-seal), var(--gold-leaf), var(--gold-bright));
+  box-shadow: 0 0 10px rgba(215, 168, 110, 0.55);
   transform-origin: left center;
   transform: scaleX(0);
 }
@@ -276,7 +279,7 @@ a:hover {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 72% 28%, rgba(215, 168, 110, 0.14) 0%, transparent 52%),
+    radial-gradient(circle at 76% 32%, rgba(215, 168, 110, 0.26) 0%, rgba(181, 61, 47, 0.08) 38%, transparent 62%),
     linear-gradient(
       90deg,
       rgba(19, 19, 23, 0.96) 0%,
@@ -378,6 +381,8 @@ a:hover {
   background: var(--gold-bright);
   border-color: var(--gold-bright);
   color: #131317;
+  box-shadow: 0 6px 20px rgba(215, 168, 110, 0.28);
+  transform: translateY(-1px);
 }
 
 .btn-ghost {
@@ -522,29 +527,23 @@ a:hover {
   background: var(--bg-panel);
   border: 1px solid var(--border-hairline);
   padding: 10px;
-}
-
-.portrait-frame::before,
-.portrait-frame::after {
-  content: "";
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  border-color: var(--gold-bright);
-  border-style: solid;
-  pointer-events: none;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.52);
 }
 
 .portrait-frame::before {
-  top: -1px;
-  left: -1px;
-  border-width: 2px 0 0 2px;
-}
-
-.portrait-frame::after {
-  right: -1px;
-  bottom: -1px;
-  border-width: 0 2px 2px 0;
+  content: "";
+  position: absolute;
+  inset: -6px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 0 0 / 24px 2px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 0 0 / 2px 24px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 100% 0 / 24px 2px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 100% 0 / 2px 24px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 0 100% / 24px 2px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 0 100% / 2px 24px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 100% 100% / 24px 2px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 100% 100% / 2px 24px no-repeat;
 }
 
 .portrait-frame img {
@@ -902,6 +901,7 @@ a:hover {
   padding: 20px 24px;
   margin: 20px 0;
   max-width: 78ch;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(233, 197, 146, 0.14);
 }
 
 .callout-panel strong {
@@ -927,6 +927,7 @@ pre.code-tree {
   font-size: 0.9rem;
   line-height: 1.6;
   color: var(--paper-text);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(233, 197, 146, 0.14);
 }
 
 .data-table-wrap {
@@ -934,6 +935,7 @@ pre.code-tree {
   margin: 18px 0;
   border: 1px solid var(--border-hairline);
   background: var(--bg-panel);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(233, 197, 146, 0.14);
 }
 
 table.data-table {
@@ -1012,6 +1014,7 @@ table.data-table tr:last-child td {
   background: var(--bg-panel);
   border: 1px solid var(--border-hairline);
   padding: 18px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(233, 197, 146, 0.14);
 }
 
 .pdf-toolbar {
@@ -1091,6 +1094,7 @@ table.data-table tr:last-child td {
   padding: 24px;
   background: var(--bg-panel);
   border: 1px solid var(--border-hairline);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(233, 197, 146, 0.14);
 }
 
 .seal-signoff img {
