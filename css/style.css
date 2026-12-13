@@ -72,6 +72,17 @@ img {
   display: block;
 }
 
+h1,
+h2,
+h3,
+.brand-name,
+.project-seq,
+.toc-title,
+.section-heading {
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+}
+
 a {
   color: var(--gold-leaf);
   text-decoration: none;
