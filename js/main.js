@@ -154,4 +154,119 @@ document.addEventListener("DOMContentLoaded", () => {
       if (hasMultiple && e.key === "ArrowRight") showAt(currentIndex + 1);
     });
   }
+
+  // Gold-leaf lacquer dust animation
+  const dustCanvas = document.querySelector(".gold-dust-canvas");
+  const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (dustCanvas && !prefersReduced) {
+    const ctx = dustCanvas.getContext("2d");
+    if (ctx) {
+      const palette = ["#f6e2be", "#e9c592", "#d7a86e", "#c79252"];
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let particles = [];
+      let rafId = null;
+
+      const makeParticle = (randomY) => {
+        const isLeaf = Math.random() < 0.28;
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : -10,
+          r: isLeaf ? 1.8 + Math.random() * 2.2 : 0.7 + Math.random() * 1.4,
+          vy: 0.14 + Math.random() * 0.32,
+          vx: (Math.random() - 0.5) * 0.14,
+          swayAmp: 0.12 + Math.random() * 0.28,
+          swayFreq: 0.008 + Math.random() * 0.012,
+          phase: Math.random() * Math.PI * 2,
+          twinkleSpeed: 0.015 + Math.random() * 0.025,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.018,
+          isLeaf,
+          color: palette[Math.floor(Math.random() * palette.length)],
+        };
+      };
+
+      const resize = () => {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dustCanvas.width = Math.floor(width * dpr);
+        dustCanvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const targetCount = width < 768 ? 22 : 44;
+        if (particles.length === 0) {
+          particles = Array.from({ length: targetCount }, () => makeParticle(true));
+        } else if (particles.length > targetCount) {
+          particles.length = targetCount;
+        } else {
+          while (particles.length < targetCount) {
+            particles.push(makeParticle(true));
+          }
+        }
+      };
+
+      let tick = 0;
+      const draw = () => {
+        ctx.clearRect(0, 0, width, height);
+        tick += 1;
+
+        for (let i = 0; i < particles.length; i += 1) {
+          const p = particles[i];
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(tick * p.swayFreq + p.phase) * p.swayAmp;
+          p.angle += p.spin;
+
+          if (p.y > height + 12) {
+            particles[i] = makeParticle(false);
+            continue;
+          }
+          if (p.x < -12) p.x = width + 10;
+          if (p.x > width + 12) p.x = -10;
+
+          const shimmer = 0.18 + 0.54 * (0.5 + 0.5 * Math.sin(tick * p.twinkleSpeed + p.phase));
+          ctx.save();
+          ctx.globalAlpha = shimmer;
+          ctx.fillStyle = p.color;
+          ctx.shadowColor = "rgba(233, 197, 146, 0.55)";
+          ctx.shadowBlur = p.isLeaf ? 6 : 4;
+
+          if (p.isLeaf) {
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.angle);
+            ctx.fillRect(-p.r, -p.r * 0.55, p.r * 2, p.r * 1.1);
+          } else {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        rafId = window.requestAnimationFrame(draw);
+      };
+
+      const start = () => {
+        if (!rafId && !document.hidden) {
+          rafId = window.requestAnimationFrame(draw);
+        }
+      };
+
+      const stop = () => {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      };
+
+      resize();
+      start();
+      window.addEventListener("resize", resize);
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stop();
+        else start();
+      });
+    }
+  }
 });

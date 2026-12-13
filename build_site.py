@@ -37,10 +37,11 @@ def render_layout(page_title, active_nav, body_html, active_sub=""):
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="stylesheet" href="css/style.css?v=5" />
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
+  <canvas class="gold-dust-canvas" aria-hidden="true"></canvas>
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="index.html">
@@ -86,7 +87,7 @@ def render_layout(page_title, active_nav, body_html, active_sub=""):
     </div>
   </footer>
 
-  <script src="js/main.js?v=4"></script>
+  <script src="js/main.js?v=5"></script>
 </body>
 </html>
 """
@@ -536,28 +537,28 @@ tong_ket_body = """
       <article class="epilogue-item">
         <div class="epilogue-num" aria-hidden="true">I</div>
         <div class="epilogue-body">
-          <h2>1. Nhìn lại hành trình học phần</h2>
+          <h2>Nhìn lại hành trình học phần</h2>
           <p>Từ những thao tác tổ chức tệp tin cơ bản ở tuần đầu tiên đến khi làm chủ kỹ thuật Prompting, hợp tác nhóm đa nền tảng, sáng tạo nội dung đa phương tiện và xác lập chuẩn mực đạo đức AI ở tuần cuối, học phần VNU1001 đã giúp tôi xây dựng nền tảng năng lực số toàn diện cho bậc đại học.</p>
         </div>
       </article>
       <article class="epilogue-item">
         <div class="epilogue-num" aria-hidden="true">II</div>
         <div class="epilogue-body">
-          <h2>2. Kỹ năng cốt lõi &amp; Khó khăn đã vượt qua</h2>
+          <h2>Kỹ năng cốt lõi &amp; Khó khăn đã vượt qua</h2>
           <p>Tôi đã khắc phục thói quen lưu file rời rạc bằng quy ước đặt tên chuẩn, thay thế việc tìm kiếm cảm tính bằng 6 toán tử nâng cao, vượt qua kết quả AI sáo rỗng nhờ khung R-C-T-F và xử lý triệt để xung đột Google Docs bằng quy tắc Vùng làm việc cùng Suggesting mode.</p>
         </div>
       </article>
       <article class="epilogue-item">
         <div class="epilogue-num" aria-hidden="true">III</div>
         <div class="epilogue-body">
-          <h2>3. Góc nhìn về AI có trách nhiệm</h2>
+          <h2>Góc nhìn về AI có trách nhiệm</h2>
           <p>AI là công cụ khuếch đại năng lực chứ không thể thay thế tư duy phản biện của con người. Quy trình 4 bước C – K – B – T (Chủ động – Kiểm chứng – Biên tập – Trích dẫn) là kim chỉ nam giúp tôi khai thác công nghệ hiệu quả mà vẫn giữ vững liêm chính học thuật.</p>
         </div>
       </article>
       <article class="epilogue-item">
         <div class="epilogue-num" aria-hidden="true">IV</div>
         <div class="epilogue-body">
-          <h2>4. Định hướng ứng dụng tương lai</h2>
+          <h2>Định hướng ứng dụng tương lai</h2>
           <p>Tiếp tục ứng dụng hệ sinh thái công cụ số và AI vào việc đọc hiểu, nghiên cứu, số hóa và lan tỏa tri thức chuyên ngành trong các học phần chuyên sâu, khóa luận và các dự án cộng đồng sắp tới.</p>
         </div>
       </article>

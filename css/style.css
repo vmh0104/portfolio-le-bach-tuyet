@@ -107,6 +107,15 @@ a:hover {
   transform: scaleX(0);
 }
 
+.gold-dust-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
 /* --------------------------------------------------------------------------
    Navigation Bar
    -------------------------------------------------------------------------- */
@@ -260,7 +269,7 @@ a:hover {
   display: flex;
   align-items: flex-end;
   padding: 96px 0 64px;
-  border-bottom: 1px solid var(--border-hairline);
+  border-bottom: 1px solid rgba(215, 168, 110, 0.42);
   overflow: hidden;
   background: var(--bg-lacquer);
 }
@@ -404,7 +413,7 @@ a:hover {
   position: relative;
   overflow: hidden;
   padding: 68px 0 52px;
-  border-bottom: 1px solid var(--border-hairline);
+  border-bottom: 1px solid rgba(215, 168, 110, 0.42);
   background: var(--bg-lacquer);
 }
 
@@ -421,7 +430,7 @@ a:hover {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 80% 30%, rgba(215, 168, 110, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 80% 30%, rgba(215, 168, 110, 0.24) 0%, rgba(181, 61, 47, 0.07) 40%, transparent 62%),
     linear-gradient(
       90deg,
       rgba(19, 19, 23, 0.96) 0%,
@@ -469,8 +478,28 @@ a:hover {
    Sections & Editorial Layout
    -------------------------------------------------------------------------- */
 .section {
+  position: relative;
   padding: 68px 0;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: none;
+}
+
+.section::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(100% - 40px, var(--container-max));
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(215, 168, 110, 0.35) 18%,
+    rgba(233, 197, 146, 0.78) 50%,
+    rgba(215, 168, 110, 0.35) 82%,
+    transparent 100%
+  );
+  pointer-events: none;
 }
 
 .section-heading {
@@ -479,6 +508,10 @@ a:hover {
   font-weight: 600;
   line-height: 1.18;
   color: var(--gold-leaf);
+  background: linear-gradient(135deg, #f6e2be 0%, #d7a86e 52%, #b58042 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   margin: 0 0 26px;
 }
 
@@ -761,11 +794,29 @@ a:hover {
 }
 
 .project-thumb-wrap {
+  position: relative;
   display: block;
-  border: 1px solid var(--border-hairline);
+  padding: 8px;
+  border: 1px solid rgba(215, 168, 110, 0.36);
   background: var(--bg-panel);
-  overflow: hidden;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
   transition: border-color 0.25s ease;
+}
+
+.project-thumb-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 0 0 / 18px 2px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 0 0 / 2px 18px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 100% 0 / 18px 2px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 100% 0 / 2px 18px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 0 100% / 18px 2px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 0 100% / 2px 18px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 100% 100% / 18px 2px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 100% 100% / 2px 18px no-repeat;
 }
 
 .project-thumb-wrap:hover {
@@ -819,9 +870,26 @@ a:hover {
   position: sticky;
   top: 96px;
   background: var(--bg-panel);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid rgba(215, 168, 110, 0.34);
   border-top: 2px solid var(--vermilion-seal);
   padding: 18px 16px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(233, 197, 146, 0.14);
+}
+
+.detail-toc::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 0 0 / 14px 2px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 0 0 / 2px 14px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 100% 0 / 14px 2px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 100% 0 / 2px 14px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 0 100% / 14px 2px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 0 100% / 2px 14px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 100% 100% / 14px 2px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 100% 100% / 2px 14px no-repeat;
 }
 
 .toc-title {
@@ -882,9 +950,13 @@ a:hover {
   font-size: 1.8rem;
   font-weight: 600;
   color: var(--gold-leaf);
+  background: linear-gradient(135deg, #f6e2be 0%, #d7a86e 52%, #b58042 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   margin: 0 0 18px;
   padding-bottom: 10px;
-  border-bottom: 1px solid var(--border-hairline);
+  border-bottom: 1px solid rgba(215, 168, 110, 0.36);
 }
 
 .detail-block h3 {
@@ -895,13 +967,26 @@ a:hover {
 }
 
 .callout-panel {
+  position: relative;
   background: var(--bg-panel);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid rgba(215, 168, 110, 0.36);
   border-left: 3px solid var(--vermilion-seal);
   padding: 20px 24px;
   margin: 20px 0;
   max-width: 78ch;
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(233, 197, 146, 0.14);
+}
+
+.callout-panel::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 100% 0 / 12px 1.5px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 100% 0 / 1.5px 12px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 100% 100% / 12px 1.5px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 100% 100% / 1.5px 12px no-repeat;
 }
 
 .callout-panel strong {
@@ -920,7 +1005,7 @@ table.data-table code {
 
 pre.code-tree {
   background: #0e0e12;
-  border: 1px solid var(--border-hairline);
+  border: 1px solid rgba(215, 168, 110, 0.36);
   padding: 20px 22px;
   overflow-x: auto;
   font-family: "Consolas", "Courier New", monospace;
@@ -933,7 +1018,7 @@ pre.code-tree {
 .data-table-wrap {
   overflow-x: auto;
   margin: 18px 0;
-  border: 1px solid var(--border-hairline);
+  border: 1px solid rgba(215, 168, 110, 0.36);
   background: var(--bg-panel);
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(233, 197, 146, 0.14);
 }
@@ -1011,10 +1096,27 @@ table.data-table tr:last-child td {
 
 /* PDF Embed Box */
 .pdf-box {
+  position: relative;
   background: var(--bg-panel);
-  border: 1px solid var(--border-hairline);
+  border: 1px solid rgba(215, 168, 110, 0.36);
   padding: 18px;
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(233, 197, 146, 0.14);
+}
+
+.pdf-box::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 0 0 / 14px 1.5px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 0 0 / 1.5px 14px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 100% 0 / 14px 1.5px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 100% 0 / 1.5px 14px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 0 100% / 14px 1.5px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 0 100% / 1.5px 14px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 100% 100% / 14px 1.5px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 100% 100% / 1.5px 14px no-repeat;
 }
 
 .pdf-toolbar {
@@ -1064,12 +1166,21 @@ table.data-table tr:last-child td {
 
 .epilogue-num {
   font-family: var(--font-display);
-  font-size: 2.4rem;
+  font-size: 2.5rem;
   font-weight: 600;
   font-style: italic;
   line-height: 1;
   color: var(--gold-leaf);
+  background: linear-gradient(135deg, #f6e2be 0%, #d7a86e 52%, #b58042 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   padding-top: 4px;
+}
+
+.epilogue-body {
+  border-left: 1px solid rgba(215, 168, 110, 0.3);
+  padding-left: 28px;
 }
 
 .epilogue-body h2 {
@@ -1087,14 +1198,31 @@ table.data-table tr:last-child td {
 }
 
 .seal-signoff {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 18px;
   margin-top: 40px;
   padding: 24px;
   background: var(--bg-panel);
-  border: 1px solid var(--border-hairline);
+  border: 1px solid rgba(215, 168, 110, 0.36);
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(233, 197, 146, 0.14);
+}
+
+.seal-signoff::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 0 0 / 18px 2px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 0 0 / 2px 18px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 100% 0 / 18px 2px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 100% 0 / 2px 18px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 0 100% / 18px 2px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 0 100% / 2px 18px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 100% 100% / 18px 2px no-repeat,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) 100% 100% / 2px 18px no-repeat;
 }
 
 .seal-signoff img {
@@ -1249,6 +1377,9 @@ table.data-table tr:last-child td {
   html {
     scroll-behavior: auto;
   }
+  .gold-dust-canvas {
+    display: none;
+  }
   .hero-content,
   .page-banner .container {
     animation: none;
@@ -1320,6 +1451,11 @@ table.data-table tr:last-child td {
     gap: 10px;
   }
 
+  .epilogue-body {
+    border-left: none;
+    padding-left: 0;
+  }
+
   .info-list {
     grid-template-columns: 1fr;
   }
@@ -1374,6 +1510,7 @@ table.data-table tr:last-child td {
   }
   body::before,
   .scroll-progress,
+  .gold-dust-canvas,
   .site-header,
   .detail-toc,
   .page-nav,
