@@ -184,11 +184,6 @@ write_page("index.html", render_layout("Trang chủ", "home", index_body))
 # ==============================================================================
 # 2. TRANG DỰ ÁN TỔNG QUAN (du-an.html)
 # ==============================================================================
-jump_links = "\n".join(
-    f'      <a class="jump-pill" href="#du-an-{num}">Dự án {num}</a>'
-    for num, _, _, _ in PROJECTS_META
-)
-
 rows_html = []
 for idx, (num, href, title, desc) in enumerate(PROJECTS_META):
     rev_cls = " is-reversed" if idx % 2 == 1 else ""
@@ -217,9 +212,6 @@ du_an_body = f"""
 
 <section class="section">
   <div class="container">
-    <nav class="project-jumpbar" aria-label="Điều hướng nhanh 06 dự án">
-{jump_links}
-    </nav>
     <div class="project-list">
       {"".join(rows_html)}
     </div>
