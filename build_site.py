@@ -531,11 +531,6 @@ render_project_page(
         <figcaption>Hình 4.6: Minh chứng phân quyền trên bảng Trello (Quản trị viên: Lê Bạch Tuyết, quyền mời mặc định: Thành viên, không mở link công khai)</figcaption>
       </figure>
     </div>
-      <figure class="evidence-figure">
-        <img src="assets/bai4/p2_img3.png" alt="Chi tiết thẻ tác vụ cá nhân" />
-        <figcaption>Hình 4.4: Quản lý checklist và hạn chót trên thẻ tác vụ được giao</figcaption>
-      </figure>
-    </div>
     """,
     "bai_04.pdf",
     "<p>Công cụ chỉ phát huy hiệu quả khi đi kèm kỷ luật quy trình: quy tắc Vùng làm việc + <code>Suggesting mode</code> loại bỏ xung đột soạn thảo, còn tích hợp Trello Power-Up giúp duy trì thói quen cập nhật tiến độ 5 phút đầu và cuối mỗi ngày.</p>",
