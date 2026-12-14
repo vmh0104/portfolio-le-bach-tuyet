@@ -245,7 +245,7 @@ def render_project_page(num, title, lead, objective_html, process_html, pdf_file
             <a href="#tai-lieu">3. Tài liệu đối chiếu</a>
             <a href="#bai-hoc">4. Bài học rút ra</a>
           </nav>
-          <a class="toc-download" href="pdfs/{pdf_file}?v=6" download>Tải báo cáo PDF</a>
+          <a class="toc-download" href="pdfs/{pdf_file}?v=7" download>Tải báo cáo PDF</a>
         </aside>
 
         <div class="detail-main">
@@ -265,11 +265,11 @@ def render_project_page(num, title, lead, objective_html, process_html, pdf_file
               <div class="pdf-toolbar">
                 <span>Tài liệu: <strong>{pdf_file}</strong></span>
                 <div style="display:flex; gap:10px;">
-                  <a class="btn btn-ghost" href="pdfs/{pdf_file}?v=6" target="_blank" rel="noopener">Mở tab mới</a>
-                  <a class="btn btn-primary" href="pdfs/{pdf_file}?v=6" download>Tải PDF</a>
+                  <a class="btn btn-ghost" href="pdfs/{pdf_file}?v=7" target="_blank" rel="noopener">Mở tab mới</a>
+                  <a class="btn btn-primary" href="pdfs/{pdf_file}?v=7" download>Tải PDF</a>
                 </div>
               </div>
-              <iframe class="pdf-frame" src="pdfs/{pdf_file}?v=6" title="Báo cáo {title}"></iframe>
+              <iframe class="pdf-frame" src="pdfs/{pdf_file}?v=7" title="Báo cáo {title}"></iframe>
             </div>
           </div>
 
@@ -461,15 +461,15 @@ render_project_page(
         <figcaption>Hình 3.4: Tác vụ 2 — Mức 3 (Đối chứng chủ đề “Trí tuệ nhân tạo”): Xác nhận khung R-C-T-F tạo cấu trúc ổn định.</figcaption>
       </figure>
       <figure class="evidence-figure">
-        <img src="assets/bai3/mkt_muc1.png" alt="Tác vụ 3 Mức 1 Prompt Cơ bản Marketing trên ChatGPT" />
+        <img src="assets/bai3/mkt_muc1.png?v=2" alt="Tác vụ 3 Mức 1 Prompt Cơ bản Marketing trên ChatGPT" />
         <figcaption>Hình 3.5: Tác vụ 3 — Mức 1 (Prompt Cơ bản Marketing): Tạo bộ 10 câu trắc nghiệm chung, chưa tách tự luận hay phân tầng độ khó.</figcaption>
       </figure>
       <figure class="evidence-figure">
-        <img src="assets/bai3/mkt_muc2.png" alt="Tác vụ 3 Mức 2 Prompt Cải tiến Marketing trên ChatGPT" />
+        <img src="assets/bai3/mkt_muc2.png?v=2" alt="Tác vụ 3 Mức 2 Prompt Cải tiến Marketing trên ChatGPT" />
         <figcaption>Hình 3.6: Tác vụ 3 — Mức 2 (Prompt Cải tiến Marketing): Chia 6 câu trắc nghiệm và 4 câu tự luận nhưng chưa phân hóa theo thang Bloom.</figcaption>
       </figure>
       <figure class="evidence-figure">
-        <img src="assets/bai3/mkt_muc3.png" alt="Tác vụ 3 Mức 3 Prompt Nâng cao Marketing trên ChatGPT" />
+        <img src="assets/bai3/mkt_muc3.png?v=2" alt="Tác vụ 3 Mức 3 Prompt Nâng cao Marketing trên ChatGPT" />
         <figcaption>Hình 3.7: Tác vụ 3 — Mức 3 (Prompt Nâng cao R-C-T-F Marketing): Xác định rõ đối tượng sinh viên đại học, phân tầng 3 mức Nhận biết – Thông hiểu – Vận dụng kèm đáp án.</figcaption>
       </figure>
     </div>
