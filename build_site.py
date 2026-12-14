@@ -245,7 +245,7 @@ def render_project_page(num, title, lead, objective_html, process_html, pdf_file
             <a href="#tai-lieu">3. Tài liệu đối chiếu</a>
             <a href="#bai-hoc">4. Bài học rút ra</a>
           </nav>
-          <a class="toc-download" href="pdfs/{pdf_file}?v=7" download>Tải báo cáo PDF</a>
+          <a class="toc-download" href="pdfs/{pdf_file}?v=8" download>Tải báo cáo PDF</a>
         </aside>
 
         <div class="detail-main">
@@ -265,11 +265,11 @@ def render_project_page(num, title, lead, objective_html, process_html, pdf_file
               <div class="pdf-toolbar">
                 <span>Tài liệu: <strong>{pdf_file}</strong></span>
                 <div style="display:flex; gap:10px;">
-                  <a class="btn btn-ghost" href="pdfs/{pdf_file}?v=7" target="_blank" rel="noopener">Mở tab mới</a>
-                  <a class="btn btn-primary" href="pdfs/{pdf_file}?v=7" download>Tải PDF</a>
+                  <a class="btn btn-ghost" href="pdfs/{pdf_file}?v=8" target="_blank" rel="noopener">Mở tab mới</a>
+                  <a class="btn btn-primary" href="pdfs/{pdf_file}?v=8" download>Tải PDF</a>
                 </div>
               </div>
-              <iframe class="pdf-frame" src="pdfs/{pdf_file}?v=7" title="Báo cáo {title}"></iframe>
+              <iframe class="pdf-frame" src="pdfs/{pdf_file}?v=8" title="Báo cáo {title}"></iframe>
             </div>
           </div>
 
@@ -486,16 +486,21 @@ render_project_page(
 render_project_page(
     "04",
     "Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm",
-    "Nhiệm vụ 4 (Bài 4 — Mục 4.4): Phối hợp Trello, Google Docs, Google Drive và Zalo trong dự án Workshop cho sinh viên năm nhất.",
-    "<p>Thiết lập hệ sinh thái 4 công cụ cộng tác trực tuyến đồng bộ tài khoản cá nhân để điều phối tiến độ, soạn thảo kịch bản theo thời gian thực, phân quyền lưu trữ và xử lý các xung đột phát sinh trong quá trình làm việc nhóm từ xa.</p>",
+    "Nhiệm vụ 4 (Bài 4 — Mục 4.4): Phối hợp Trello, Google Docs, Google Drive và Zalo trong dự án Workshop “Kỹ năng quản lý thời gian và chống trì hoãn” cho sinh viên năm nhất.",
+    "<p>Thiết lập hệ sinh thái 4 công cụ cộng tác trực tuyến đồng bộ tài khoản cá nhân để điều phối tiến độ dự án Workshop chống trì hoãn, gắn tài liệu Google Drive trực tiếp vào thẻ Trello, phân quyền lưu trữ và xử lý xung đột soạn thảo theo thời gian thực.</p>",
     """
+    <div class="callout-panel">
+      <strong>Dẫn chứng cụ thể thẻ Trello đã cập nhật &amp; quyền đã đặt:</strong><br/>
+      • <strong>Cách gắn Drive &amp; Thẻ đã cập nhật (Xem Hình 4.5):</strong> Trong bảng <em>Workshop - Kỹ năng quản lý thời gian và chống trì hoãn</em>, thẻ <code>Viết bài truyền thông giới thiệu diễn giả Workshop Chống trì hoãn</code> (cột <strong>Doing</strong>) đã được gắn Thành viên <code>Lê Bạch Tuyết (LT)</code>, Nhãn <code>Nội dung</code>, hạn chót <code>23:46 15/12</code>, Checklist đạt <strong>67% (2/3 mục)</strong>, đính kèm trực tiếp tệp Drive <code>15112026_KichbanWorkshop_v2_LeBachTuyet.docx</code> qua nút <em>Đính kèm (Attachment)</em> và cập nhật bình luận tiến độ.<br/>
+      • <strong>Quyền đã đặt cụ thể (Xem Hình 4.6):</strong> Bảng Trello đặt quyền mời mặc định là <strong>Thành viên</strong>, không mở liên kết công khai, chủ nhiệm <code>Lê Bạch Tuyết</code> giữ vai trò <strong>Quản trị viên</strong>; song song trên Google Drive phân tách rõ thư mục tham khảo (<strong>Viewer</strong>) và thư mục làm việc cá nhân (<strong>Editor</strong>).
+    </div>
     <div class="data-table-wrap">
       <table class="data-table">
         <thead><tr><th>Công cụ</th><th>Tính năng nâng cao đã dùng</th><th>Giải pháp xử lý thách thức thực tế</th></tr></thead>
         <tbody>
-          <tr><td><strong>Trello</strong></td><td>Power-Up Google Drive, Labels, Checklist, Assignee, Due Date.</td><td>Gắn bình luận chi tiết vào từng thẻ việc để không bị trôi thông tin như trên chat.</td></tr>
+          <tr><td><strong>Trello</strong></td><td>Power-Up Google Drive, Labels, Checklist, Assignee, Due Date.</td><td>Gắn bình luận chi tiết và link Drive vào từng thẻ việc để không bị trôi thông tin như trên chat.</td></tr>
           <tr><td><strong>Google Docs</strong></td><td><code>Suggesting mode</code>, <code>Comment</code> gắn thẻ, <code>Version History</code>.</td><td>Áp dụng quy tắc “Vùng làm việc” phân cách bằng đường kẻ ngang để tránh xóa nhầm đoạn văn của nhau.</td></tr>
-          <tr><td><strong>Google Drive</strong></td><td>Cây thư mục 3 cấp, phân quyền <code>Editor</code> / <code>Viewer</code>.</td><td>Đặt tên chuẩn <code>[Ngày]_[Nội dung]_[Phiên bản]_[Tên]</code> để tránh thất lạc bản chốt.</td></tr>
+          <tr><td><strong>Google Drive</strong></td><td>Cây thư mục 3 cấp, phân quyền <code>Editor</code> / <code>Viewer</code>.</td><td>Đặt tên chuẩn <code>[Ngày]_[Nội dung]_[Phiên bản]_[Tên]</code> và khóa quyền <code>Viewer</code> cho thư mục tham khảo.</td></tr>
           <tr><td><strong>Zalo</strong></td><td>Ghim thông báo chốt, phân luồng giao tiếp.</td><td>Chỉ dùng cho thông báo nhanh (&gt;10 lượt/tuần), mọi tài liệu chốt đều ghim đầu nhóm.</td></tr>
         </tbody>
       </table>
@@ -513,6 +518,19 @@ render_project_page(
         <img src="assets/bai4/p2_img2.png" alt="Bảng Kanban Trello" />
         <figcaption>Hình 4.3: Theo dõi tiến độ nhóm qua bảng Kanban (To-Do / Doing / Done)</figcaption>
       </figure>
+      <figure class="evidence-figure">
+        <img src="assets/bai4/p2_img3.png" alt="Chi tiết thẻ tác vụ" />
+        <figcaption>Hình 4.4: Checklist, thời hạn và tương tác chi tiết trong thẻ tác vụ cá nhân</figcaption>
+      </figure>
+      <figure class="evidence-figure">
+        <img src="assets/bai4/trello_card_updated.png" alt="Thẻ Trello đã cập nhật và đính kèm Drive" />
+        <figcaption>Hình 4.5: Minh chứng thẻ Workshop đã cập nhật (cột Doing, nhãn Nội dung, hạn 15/12, Checklist 67%, đính kèm Drive v2 và bình luận tiến độ)</figcaption>
+      </figure>
+      <figure class="evidence-figure">
+        <img src="assets/bai4/trello_permission.png" alt="Phân quyền chia sẻ bảng Trello" />
+        <figcaption>Hình 4.6: Minh chứng phân quyền trên bảng Trello (Quản trị viên: Lê Bạch Tuyết, quyền mời mặc định: Thành viên, không mở link công khai)</figcaption>
+      </figure>
+    </div>
       <figure class="evidence-figure">
         <img src="assets/bai4/p2_img3.png" alt="Chi tiết thẻ tác vụ cá nhân" />
         <figcaption>Hình 4.4: Quản lý checklist và hạn chót trên thẻ tác vụ được giao</figcaption>
